@@ -1,0 +1,19 @@
+/* Grahaved identity: planetary orbit, antique gold, and forest green. */
+.grahaved-brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none;color:#e9d6aa}
+.grahaved-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#f8f5e9;flex-shrink:0}
+.grahaved-symbol img{display:block;width:44px;height:44px;object-fit:contain}
+.grahaved-wordmark{font:27px/1 Georgia,serif;letter-spacing:-.8px}
+.grahaved-wordmark small{display:block;font:8px/1.4 Arial,sans-serif;letter-spacing:2.3px;margin-top:9px;color:#b7c5b2}
+.domain-link{font-size:10px;letter-spacing:.5px;color:#8b956e}
+.brand-mobile{display:none}
+.footer-identity{display:flex;align-items:center;gap:20px}
+.brand-footer{gap:8px;color:#52654f}
+.brand-footer .grahaved-symbol{width:32px;height:32px;border:1px solid #e3e5d7;background:#fffefa;border-radius:9px}
+.brand-footer .grahaved-symbol img{width:30px;height:30px}
+.brand-footer .grahaved-wordmark{font-size:22px;letter-spacing:-.5px}
+.brand-footer .grahaved-wordmark small{display:none}
+.footer-identity>span{font-size:9px;line-height:1.6;color:#939c87}
+@media(max-width:1200px){.sidebar>.grahaved-brand{gap:7px}.sidebar .grahaved-symbol,.sidebar .grahaved-symbol img{width:36px;height:36px}.sidebar .grahaved-wordmark{font-size:23px}.sidebar .grahaved-wordmark small{font-size:6px;letter-spacing:2px}.footer-identity{gap:14px}}
+@media(max-width:900px){.sidebar .grahaved-wordmark{display:none}.sidebar .grahaved-symbol,.sidebar .grahaved-symbol img{width:44px;height:44px}.footer-identity>span{display:none}}
+@media(max-width:700px){.brand-mobile{display:inline-flex;color:#234c3e;gap:8px}.brand-mobile .grahaved-symbol,.brand-mobile .grahaved-symbol img{width:34px;height:34px}.brand-mobile .grahaved-wordmark{font-size:23px}.brand-mobile .grahaved-wordmark small,.workspace-breadcrumb,.domain-link{display:none}.topbar>div{gap:16px}.footer-identity>span{display:block;font-size:8px}}
+@media print{.brand-mobile,.domain-link{display:none}.footer-identity>span{display:block}.brand-footer .grahaved-symbol{background:#fffefa}.grahaved-brand{color:#234c3e}}

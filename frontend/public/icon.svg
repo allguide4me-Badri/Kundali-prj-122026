@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Grahaved</title>
+  <rect width="64" height="64" rx="14" fill="#234c3e"/>
+  <path d="M45 16a22 22 0 1 0 9 18H42" fill="none" stroke="#e7d4a7" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="31" cy="32" r="6" fill="#c8ac7b"/>
+  <path d="m49 6 2.4 7.6L59 16l-7.6 2.4L49 26l-2.4-7.6L39 16l7.6-2.4Z" fill="#c8ac7b"/>
+  <circle cx="16" cy="48" r="4" fill="#c8ac7b"/>
+</svg>

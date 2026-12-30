@@ -5,7 +5,7 @@ from app.api.schemas import PositionRequest
 from app.application.positions import PositionService
 from app.infrastructure.swiss import SwissEphemeris
 
-app = FastAPI(title="Kundali Calculation Foundation", version="0.1.0",
+app = FastAPI(title="Grahaved Calculation API", version="0.1.0",
               description="Phases 1–2: verified astronomical adapter and traditional position labels. Interpretation is not scientific prediction.")
 
 

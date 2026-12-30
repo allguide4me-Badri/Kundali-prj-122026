@@ -1,4 +1,8 @@
-# Kundali calculation foundation
+# Grahaved · grahaved.com
+
+Vedic wisdom. A clearer view of your sky.
+
+The application is branded for **grahaved.com**. See [brand assets and usage](docs/branding.md) for the logo, favicon, palette and social preview. Domain deployment is separate from the local application setup below.
 
 Working Phases 1 and 2 of the requested Vedic astrology application, on Python 3.11, with an integrated Next.js / React / TypeScript dashboard. The remaining features are tracked in [the roadmap](docs/architecture.md). No placeholder endpoints return invented calculations.
 
