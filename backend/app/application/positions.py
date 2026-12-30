@@ -2,6 +2,7 @@ from app.application.time import resolve_local
 from zoneinfo import ZoneInfo
 from app.domain.models import Ephemeris
 from app.domain.vedic import labels
+from app.domain.vargas import divisional_charts
 
 
 class PositionService:
@@ -16,6 +17,7 @@ class PositionService:
                 "ayanamsa_degrees": sky.ayanamsa_degrees, "nodes": request.nodes,
                 "ascendant_longitude": sky.ascendant, "house_system": "whole_sign",
                 "engine": {"name": "Swiss Ephemeris", "version": sky.engine_version},
+                "charts": divisional_charts(sky),
                 "planets": [{"name": p.name, "longitude": p.longitude,
                              "latitude": p.latitude, "distance_au": p.distance_au,
                              "daily_speed": p.speed, "motion": "retrograde" if p.speed < 0 else "direct",

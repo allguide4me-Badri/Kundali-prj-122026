@@ -68,3 +68,7 @@ Swiss Ephemeris uses dual AGPL / professional licensing. Choose and satisfy the 
 PyJHora 5.0 declares AGPL-3.0-or-later and Python >=3.8 (https://github.com/naturalstupid/PyJHora/blob/main/pyproject.toml). It is deliberately not installed in these phases: the small traditional labeling layer is independent, and PyJHora's runtime/dependency compatibility has not yet been verified. Review that separately before selecting it for later dasha/yoga engines.
 
 Astronomical coordinates are numerical calculations; astrological dignities and interpretations are traditional conventions, not scientifically established predictions.
+
+## Divisional charts D1-D10
+
+The dashboard chart selector supports Rashi, Hora, Drekkana, Chaturthamsa, Panchamsa, Shashthamsa, Saptamsa, Ashtamsa, Navamsa and Dasamsa in both North and South Indian layouts. The chart and placement table use the selected division, including its own ascendant and whole-sign houses. Summary cards, motion and nakshatra remain explicitly natal. The positions API adds a `charts` array for all ten divisions. See [the documented calculation conventions](docs/calculations.md#d1-through-d10-divisional-charts), including the selected D5/D6/D8 variants and sensitivity to precise birth time.

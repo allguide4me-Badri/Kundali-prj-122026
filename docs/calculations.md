@@ -13,3 +13,27 @@ The adapter serializes Swiss settings/calls and sets ayanamsa for every calculat
 Tests cover all nine bodies, both node modes, opposite nodes, retrograde Mercury across April 2024, all supported ayanamsas under concurrency, DST gaps/overlaps, the historical Kolkata offset, representative sign/nakshatra/pada boundaries, DMS carry, validation, API execution and backend failure. Direct Swiss calls cross-check adapter output, but are not independent ephemeris validation. A coarse J2000 solar regression detects gross time/unit errors. An independent published Meeus solar example checks tropical longitude on 1992-10-13 TT with a 0.01-degree tolerance: https://pkg.go.dev/github.com/soniakeys/meeus/v3/solar (ApparentLongitude example). This coarse method is not an arcsecond precision reference.
 
 Double precision output does not imply equivalent physical accuracy. Before production or further claims of verification, compare a grid of all grahas/dates with independently obtained JPL/Horizons or almanac fixtures under matched reference frame, time scale, aberration and nutation conventions; record tolerances per body and date range. That comprehensive independent reference validation is still pending. Later dasha and transit-event algorithms require their own tests and precision contracts.
+
+
+## D1 through D10 divisional charts
+
+The positions endpoint now adds `charts`, an ordered array of ten charts, without changing natal `planets`. Every chart includes its division, name, method, mapped ascendant, and nine mapped placements. Whole-sign houses are counted from that chart's own ascendant. The dashboard selector updates both chart layouts and the placement table; summary cards remain natal. Motion, speed and nakshatra/pada shown alongside a varga are explicitly natal data. Divisional degrees describe a mapping, not another astronomical sky position.
+
+Every sign is split into N equal, start-inclusive/end-exclusive parts. The remainder within a part is scaled to 0?30 degrees in the target sign. Apply the same mapping independently to the ascendant and all bodies, including both nodes; never force Ketu opposite Rahu after mapping.
+
+| Chart | Target sign rule |
+| --- | --- |
+| D1 Rashi | Original sidereal longitude |
+| D2 Hora | Odd signs: Leo, Cancer; even signs: Cancer, Leo |
+| D3 Drekkana | Original sign, fifth, ninth |
+| D4 Chaturthamsa | Original sign, fourth, seventh, tenth |
+| D5 Panchamsa | Odd: Aries, Aquarius, Sagittarius, Gemini, Libra; even: Taurus, Virgo, Pisces, Capricorn, Scorpio |
+| D6 Shashthamsa | Count forward from Aries for odd signs, Libra for even signs |
+| D7 Saptamsa | Count forward from original sign for odd signs, seventh for even signs |
+| D8 Ashtamsa | Count forward from Aries for movable signs, Sagittarius for fixed, Leo for dual |
+| D9 Navamsa | Count forward from original sign for movable signs, ninth for fixed, fifth for dual |
+| D10 Dasamsa | Count forward from original sign for odd signs, ninth for even signs |
+
+Odd/even refers to one-based zodiac signs (Aries=1). D5/D6/D8 are supplementary vargas outside the classical sixteen; different schools use alternatives. The API `method` field and dashboard state the selected convention. D2 uses the classical two-sign Sun/Moon method, not a twelve-sign Hora variant. Sign dignity is the same limited sign-level classifier described above, not a strength or interpretation score. Precise birth time is especially important for varga ascendants near subdivision boundaries.
+
+Rule references: [common varga conventions](https://www.panchang.now/guides/divisional-charts-in-kundli), [supplementary varga rules](https://developers.astrologics.in/reference/kundli/kundli-minor-vargas), [Panchamsa convention](https://kundli.studio/panchamsa), [Ashtamsa convention](https://montheme.fr/en/vedic-astrology/d8-ashtamsha). Regression fixtures check explicit sign sequences, every subdivision boundary across the zodiac, normalization, D1 compatibility and chart-specific houses under every supported ayanamsa/node combination. These are rule tests, not independent birth-chart certification.
