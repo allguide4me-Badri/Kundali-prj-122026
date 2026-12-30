@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Brand } from "../components/brand";
 import { DashaPanel } from "../components/dasha";
+import { PlanetDetails } from "../components/planet-details";
 import { KundaliChart } from "../components/chart";
 import type { Positions } from "../lib/types";
 
@@ -17,7 +18,7 @@ export default function Dashboard() {
   const [chartName, setChartName] = useState("Example birth chart");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>("Moon");
   const [division, setDivision] = useState(1);
   const [south, setSouth] = useState(false);
   const [hindi, setHindi] = useState(false);
@@ -34,7 +35,7 @@ export default function Dashboard() {
         body: JSON.stringify({ local_datetime: `${values.date}T${values.time}:00`, timezone: values.timezone, latitude: Number(values.latitude), longitude: Number(values.longitude), ayanamsa: values.ayanamsa, nodes: values.nodes, fold: values.fold === "" ? null : Number(values.fold) }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error?.details?.map((d: { message: string }) => d.message).join("; ") || data.error?.message || "Calculation failed");
-      setResult(data); setSelected(null); setChartName(current ? "Current sky · " + values.place : values.name.trim() || "Example birth chart");
+      setResult(data); setSelected("Moon"); setChartName(current ? "Current sky · " + values.place : values.name.trim() || "Example birth chart");
     } catch (e) { if (!abort.signal.aborted) setError(e instanceof Error ? e.message : "Unable to calculate chart"); }
     finally { if (!abort.signal.aborted) setBusy(false); }
   }
@@ -48,7 +49,8 @@ export default function Dashboard() {
   const chart = result?.charts?.find(c => c.division === division);
   const chartPlanets = chart?.planets.map(p => ({ ...result!.planets.find(n => n.name === p.name)!, ...p })) ?? (division === 1 ? result?.planets : undefined);
   const chartAscendant = chart?.ascendant_longitude ?? (division === 1 ? result?.ascendant_longitude : undefined);
-  const active = chartPlanets?.find(p => p.name === selected);
+  const active = chartPlanets?.find(p => p.name === selected) ?? chartPlanets?.find(p => p.name === "Moon") ?? chartPlanets?.[0];
+  const natalActive = result?.planets.find(p => p.name === active?.name);
   const moon = result?.planets.find(p => p.name === "Moon");
   const asc = result ? signs[Math.floor(result.ascendant_longitude / 30)] : "—";
 
@@ -72,7 +74,7 @@ export default function Dashboard() {
       <section className="panel chart-panel"><div className="chart-heading"><div><div className="section-kicker">D{division} · {chart?.name.toUpperCase() || "RASHI"} CHART</div><h2>{chartName}</h2></div><div className="segmented"><button className={!south ? "active" : ""} onClick={() => setSouth(false)}>North Indian</button><button className={south ? "active" : ""} onClick={() => setSouth(true)}>South Indian</button></div></div>
         <div className="division-controls"><label>Divisional chart<select value={division} onChange={e => setDivision(Number(e.target.value))}>{["Rashi", "Hora", "Drekkana", "Chaturthamsa", "Panchamsa", "Shashthamsa", "Saptamsa", "Ashtamsa", "Navamsa", "Dasamsa"].map((name, i) => <option key={i} value={i + 1}>D{i + 1} - {name}</option>)}</select></label><p>{chart?.method}<br />{chart ? `D${division} ascendant: ${chart.ascendant_sign} ${angle(chart.ascendant_longitude)}. ` : ""}{division > 1 ? "Divisional degrees are mapped positions. Exact birth time matters near division boundaries." : "Natal sidereal positions."}</p></div>
         <p className="chart-scroll-hint">Swipe the chart sideways to see all 12 houses. Labels stay large for easier reading.</p>
-        <div className="chart-content"><div className="chart-area" tabIndex={0} role="region" aria-label="Scrollable chart">{chartPlanets && chartAscendant !== undefined ? <KundaliChart planets={chartPlanets} ascendant={chartAscendant} chartLabel={`D${division} ${chart?.name || "Rashi"}`} south={south} selected={selected} onSelect={setSelected} /> : <div className="empty-chart"><span>✺</span><p>{busy ? "Mapping your sky…" : "Your chart will appear here"}</p></div>}</div><div className="chart-notes"><div className="chart-badge">SIDEREAL · WHOLE SIGN</div><h3>{active ? active.name : "Every placement tells a story."}</h3><p>{active ? `${active.name} is in ${active.sign}, house ${active.house}, D${division}. Natal nakshatra: ${active.nakshatra}, pada ${active.pada}.` : "Select a planet in your chart to explore its exact position and traditional classification."}</p>{active ? <div className="selected-details"><span>Longitude <b>{angle(active.degrees_in_sign)}</b></span><span>Natal motion <b>{active.motion}</b></span><span>Dignity <b>{active.dignity.replaceAll("_", " ")}</b></span></div> : <div className="chart-decoration">✧<span>☉</span>✧</div>}<div className="chart-timestamp"><small>CALCULATED MOMENT</small><span>{result ? result.local_time.replace("T", " · ") : "—"}</span><small>UTC</small><span>{result ? result.utc.replace("T", " · ") : "—"}</span></div></div></div><div className="chart-footer"><span><i className="status-dot" /> {result ? `${result.engine.name} ${result.engine.version}` : "Swiss Ephemeris"}</span><span>Click a planet to explore ↗</span></div>
+        <div className="chart-content"><div className="chart-area" tabIndex={0} role="region" aria-label="Scrollable chart">{chartPlanets && chartAscendant !== undefined ? <KundaliChart planets={chartPlanets} ascendant={chartAscendant} chartLabel={`D${division} ${chart?.name || "Rashi"}`} south={south} selected={selected} onSelect={setSelected} /> : <div className="empty-chart"><span>✺</span><p>{busy ? "Mapping your sky…" : "Your chart will appear here"}</p></div>}</div>{active && natalActive && chartAscendant !== undefined && result ? <PlanetDetails planet={active} natal={natalActive} planets={chartPlanets!} division={division} chartName={chart?.name || "Rashi"} ascendant={chartAscendant} result={result} onSelect={setSelected} /> : <div className="chart-notes"><h3>Planet details</h3><p>{busy ? "Calculating planetary placements..." : "Generate a chart to view planetary placements."}</p></div>}</div><div className="chart-footer"><span><i className="status-dot" /> {result ? `${result.engine.name} ${result.engine.version}` : "Swiss Ephemeris"}</span><span>Click a planet to explore ↗</span></div>
         <p className="chart-legend">Planet labels: Su Sun, Mo Moon, Ma Mars, Me Mercury, Ju Jupiter, Ve Venus, Sa Saturn, Ra Rahu, Ke Ketu. Motion details appear in the table below.</p>
       </section></div></div>
     <section className="panel planets-panel" id="planetary"><div className="table-heading"><div><div className="section-kicker">A CLOSER LOOK</div><h2>{text("Planetary positions", "ग्रह स्थिति")} - D{division}</h2></div><span className="subtle-badge">9 GRAHAS · {result?.nodes === "true" ? "TRUE" : "MEAN"} NODES</span></div><div className="table-scroll"><table><thead><tr>{["Planet", `D${division} sign & degree`, "Natal nakshatra", `D${division} house`, "Natal motion", "Sign dignity"].map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>{chartPlanets?.map(p => <tr key={p.name} className={selected === p.name ? "selected-row" : ""}><td><button className="planet-name" onClick={() => setSelected(p.name)}><span>{glyphs[p.name]}</span>{p.name}</button></td><td><strong>{p.sign}</strong><small>{angle(p.degrees_in_sign)}</small></td><td>{p.nakshatra}<small>Pada {p.pada}</small></td><td><span className="house-pill">{p.house}</span></td><td><span className={`motion ${p.motion}`}>{p.motion === "retrograde" ? "℞ Retrograde" : "↗ Direct"}</span><small>{p.daily_speed.toFixed(4)}° / day</small></td><td><span className={`dignity ${p.dignity}`}>{p.dignity.replaceAll("_", " ")}</span></td></tr>) || <tr><td colSpan={6} className="table-empty">{busy ? "Calculating planetary positions…" : "Generate a chart to see planetary positions."}</td></tr>}</tbody></table></div></section>

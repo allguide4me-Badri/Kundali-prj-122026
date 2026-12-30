@@ -242,3 +242,16 @@ tbody tr:hover { background: #f2f5eb; }
   th, td { padding: 8px; }
   .table-scroll { overflow: visible; }
 }
+
+/* Calculated details for the active planet. */
+.planet-selector { margin: 18px 0 0; }
+.planet-details .placement-summary { margin: 10px 0 18px; }
+.planet-details h4 { color: var(--ink); font-size: .9375rem; font-weight: 700; margin: 22px 0 10px; }
+.placement-facts { margin: 0; }
+.placement-facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid #d8e2d0; }
+.placement-facts dt { color: #435c44; font-size: .8125rem; line-height: 1.7; }
+.placement-facts dd { color: #1d462f; font-size: .875rem; font-weight: 600; line-height: 1.7; text-align: right; margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.planet-details .placement-note { font-size: .8125rem; line-height: 1.8; margin: 16px 0; }
+.placement-settings { margin: 18px 0 0; color: #294b39; }
+.placement-settings summary { font-size: .875rem; font-weight: 600; line-height: 1.7; margin-bottom: 10px; }
+@container (min-width: 780px) { .placement-facts > div { grid-template-columns: 1fr; gap: 2px; } .placement-facts dd { text-align: left; } }
