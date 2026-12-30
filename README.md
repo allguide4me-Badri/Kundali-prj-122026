@@ -1,0 +1,60 @@
+# Kundali calculation foundation
+
+Working Phases 1 and 2 of the requested Vedic astrology application, on Python 3.11, with an integrated Next.js / React / TypeScript dashboard. The remaining features are tracked in [the roadmap](docs/architecture.md). No placeholder endpoints return invented calculations.
+
+## Run the dashboard
+
+With the Python API running on port 8000, open another terminal:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:3000. Node.js 20.9+ is required; this project was built with Node 22.17.0. For a production build run `npm run build` followed by `npm run start`. Run `npm run typecheck` for TypeScript validation.
+
+The dashboard includes editable birth details, timezone/DST options, ayanamsa and node selection, interactive North/South Indian D1 charts, a planetary table, current sky calculation, core Hindi labels, and browser Print / Save PDF. It initially calculates an explicitly labeled example for 1990-01-01 at noon in New Delhi; replace the details to generate your chart. Planet names and detailed calculation labels currently remain English. Print / Save PDF opens the browser print dialog, rather than generating a separate server-side report.
+
+The browser posts to the same-origin Next.js `/api/positions` route, which forwards requests to FastAPI. No CORS configuration is needed. To change the backend address, copy `frontend/.env.example` to `frontend/.env.local`, set `BACKEND_URL`, and restart Next.js. Birth details remain in browser memory and calculation requests; no database storage is implemented.
+
+Verified: production frontend build, TypeScript checks, HTTP page rendering, and an end-to-end calculation through the Next.js proxy to Swiss Ephemeris. Browser automation was unavailable in the implementation session, so visual and click-through verification remains pending.
+
+## Run on Windows
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.lock.txt
+.\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python -m uvicorn app.main:app --app-dir backend --reload
+```
+
+For other Python 3.11 platforms use `python -m pip install -e ".[test]"` (or the lock file) and `python -m uvicorn app.main:app --app-dir backend`. Visit http://localhost:8000/docs for Swagger, or `/redoc`. The lock file records the Windows verification environment; dependency wheels must also be available on the target platform.
+
+```powershell
+$body = @{
+  local_datetime = '1990-01-01T12:00:00'
+  timezone = 'Asia/Kolkata'
+  latitude = 28.6139
+  longitude = 77.209
+  ayanamsa = 'lahiri'
+  nodes = 'mean'
+} | ConvertTo-Json
+Invoke-RestMethod http://localhost:8000/api/v1/planets/positions -Method Post -ContentType 'application/json' -Body $body
+```
+
+Implemented endpoints: `GET /api/v1/health` and `POST /api/v1/planets/positions`. Coordinates are supplied explicitly; automatic geocoding is a later phase. Errors use `{ "error": { "code": "...", "message": "..." } }` with HTTP 422 for invalid input and 503 for unavailable calculation backends.
+
+## Calculation contract
+
+The response includes UTC and local timestamps, UT1 Julian day, ayanamsa, sidereal ascendant, engine version, and nine grahas. Each graha includes absolute longitude, rounded DMS, sign, degrees within sign, nakshatra, pada, whole-sign house, daily longitudinal speed, motion, and traditional sign-level dignity. See [calculation rules and validation](docs/calculations.md).
+
+## Licensing
+
+`pyswisseph3` 3.2.1 uses Swiss Ephemeris 3.02.00 and supports Python 3.9+. The official binding documents built-in planetary data for 1200–2400 and Windows/Linux/macOS wheels: https://www.astro.com/swisseph/doc/pyswisseph3.htm and https://pypi.org/project/pyswisseph3/.
+
+Swiss Ephemeris uses dual AGPL / professional licensing. Choose and satisfy the applicable terms before distribution or a public service; this repository does not grant a commercial license or declare that a deployment complies. Review the current terms at https://www.astro.com/swisseph/swisseph3.pdf and https://www.astro.com/swisseph/secont_e_2609.pdf. A commercial Swiss Ephemeris license does not automatically license third-party AGPL libraries.
+
+PyJHora 5.0 declares AGPL-3.0-or-later and Python >=3.8 (https://github.com/naturalstupid/PyJHora/blob/main/pyproject.toml). It is deliberately not installed in these phases: the small traditional labeling layer is independent, and PyJHora's runtime/dependency compatibility has not yet been verified. Review that separately before selecting it for later dasha/yoga engines.
+
+Astronomical coordinates are numerical calculations; astrological dignities and interpretations are traditional conventions, not scientifically established predictions.

@@ -1,0 +1,22 @@
+from app.application.time import resolve_local
+from zoneinfo import ZoneInfo
+from app.domain.models import Ephemeris
+from app.domain.vedic import labels
+
+
+class PositionService:
+    def __init__(self, engine: Ephemeris):
+        self.engine = engine
+
+    def execute(self, request) -> dict:
+        utc = resolve_local(request.local_datetime, request.timezone, request.fold)
+        sky = self.engine.calculate(utc, request.latitude, request.longitude, request.ayanamsa, request.nodes)
+        return {"utc": utc.isoformat(), "local_time": utc.astimezone(ZoneInfo(request.timezone)).isoformat(),
+                "julian_day_ut": sky.julian_day_ut, "ayanamsa": request.ayanamsa,
+                "ayanamsa_degrees": sky.ayanamsa_degrees, "nodes": request.nodes,
+                "ascendant_longitude": sky.ascendant, "house_system": "whole_sign",
+                "engine": {"name": "Swiss Ephemeris", "version": sky.engine_version},
+                "planets": [{"name": p.name, "longitude": p.longitude,
+                             "latitude": p.latitude, "distance_au": p.distance_au,
+                             "daily_speed": p.speed, "motion": "retrograde" if p.speed < 0 else "direct",
+                             **labels(p.name, p.longitude, sky.ascendant)} for p in sky.positions]}

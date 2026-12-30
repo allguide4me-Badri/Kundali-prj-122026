@@ -1,0 +1,19 @@
+# Architecture and incremental delivery
+
+The domain defines immutable astronomical results, enums and an `Ephemeris` protocol. `domain/vedic.py` maps coordinates to traditional labels without depending on Swiss Ephemeris. The application service coordinates timezone conversion, engine execution and output assembly. The infrastructure adapter contains all Swiss Ephemeris calls. The API validates Pydantic input and exposes the application service through FastAPI dependency injection (`get_positions`, overridable in tests).
+
+This is an adapter boundary and an interchangeable engine strategy. Avoid speculative factories until a second engine or strategy needs selection. No database is required for stateless calculations. HTTP schemas remain outside the domain; the request-to-service boundary can be replaced by explicit application commands as more use cases arrive.
+
+Delivered: package structure, installable project, dependency lock, nine-graha engine, Lahiri/Raman/Krishnamurti selection, mean/true nodes, whole-sign houses, traditional position labels, timezone validation, diagnostic HTTP endpoint, calculation endpoint, automated tests and developer setup.
+
+Next stages, after broader ephemeris validation:
+
+1. Transit service: current positions, bracketed ingress/nakshatra/station event searches, natal comparisons, Sade Sati. Specify event search horizons, tolerances and multiple crossings before exposing dates.
+2. Birth input use case and divisional chart strategies: select and document each varga convention before implementing D2/D3/D7/D9/D10/D12/D60. Add chart layout fixtures.
+3. Dasha periods and yoga engines: explicit year length, nested period boundaries, rule citations, Ashtakavarga tables and fixtures. Avoid claiming a universal school of interpretation.
+4. PostgreSQL/SQLAlchemy repositories with Alembic migrations; separate saved birth records from deterministic calculations. Define retention and user access controls before persisting birth details.
+5. Extend the implemented Next.js/React/TypeScript dashboard with verified timelines, Panchang, full translation coverage and dedicated PDF generation. The current dashboard already has the birth form, API proxy, North/South D1 charts, planetary table, core Hindi labels, current sky action and print stylesheet.
+6. Optional LLM adapter accepting only validated calculation payloads. Keep generated interpretation separate from calculated facts.
+7. Docker Compose backend/frontend/PostgreSQL, integration tests and deployment licensing review. Compose is deferred until actual dependent services exist.
+
+The database, full Kundali API, transit searches, divisional charts, dasha/yoga/Panchang engines, dedicated PDF report generation, AI and production deployment remain unimplemented. The integrated frontend lives in `frontend/`: `app/api/positions` is the server-only API adapter, `lib/types.ts` defines response types, and `components/chart.tsx` contains chart rendering. Frontend code never calculates astronomical positions; chart placement consumes backend results. Names and place labels are presentation data; only coordinates and calculation options are sent to the backend.

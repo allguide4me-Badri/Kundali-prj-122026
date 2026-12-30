@@ -1,0 +1,38 @@
+from fastapi import Depends, FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from app.api.schemas import PositionRequest
+from app.application.positions import PositionService
+from app.infrastructure.swiss import SwissEphemeris
+
+app = FastAPI(title="Kundali Calculation Foundation", version="0.1.0",
+              description="Phases 1–2: verified astronomical adapter and traditional position labels. Interpretation is not scientific prediction.")
+
+
+def get_positions() -> PositionService:
+    return PositionService(SwissEphemeris())
+
+
+@app.exception_handler(ValueError)
+async def invalid_input(request: Request, exc: ValueError):
+    return JSONResponse(status_code=422, content={"error": {"code": "invalid_input", "message": str(exc)}})
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    return JSONResponse(status_code=422, content={"error": {"code": "validation_error", "message": "Request validation failed", "details": [{"location": list(e["loc"]), "message": e["msg"]} for e in exc.errors()]}})
+
+
+@app.exception_handler(RuntimeError)
+async def engine_error(request: Request, exc: RuntimeError):
+    return JSONResponse(status_code=503, content={"error": {"code": "ephemeris_unavailable", "message": str(exc)}})
+
+
+@app.get("/api/v1/health")
+def health():
+    return {"status": "ok", "phase": 2}
+
+
+@app.post("/api/v1/planets/positions")
+def positions(request: PositionRequest, service: PositionService = Depends(get_positions)):
+    return service.execute(request)

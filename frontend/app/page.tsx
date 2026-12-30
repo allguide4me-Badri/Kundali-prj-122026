@@ -1,0 +1,72 @@
+"use client";
+
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { KundaliChart } from "../components/chart";
+import type { Positions } from "../lib/types";
+
+const signs = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+const glyphs: Record<string, string> = { Sun: "☉", Moon: "☽", Mars: "♂", Mercury: "☿", Jupiter: "♃", Venus: "♀", Saturn: "♄", Rahu: "☊", Ketu: "☋" };
+const initial = { name: "", date: "1990-01-01", time: "12:00", place: "New Delhi, India", latitude: "28.6139", longitude: "77.2090", timezone: "Asia/Kolkata", ayanamsa: "lahiri", nodes: "mean", fold: "" };
+function angle(degrees: number) { const total = Math.round((degrees % 30) * 3600); return `${Math.floor(total / 3600)}° ${Math.floor(total % 3600 / 60)}′ ${total % 60}″`; }
+
+export default function Dashboard() {
+  const [form, setForm] = useState(initial);
+  const [result, setResult] = useState<Positions | null>(null);
+  const [chartName, setChartName] = useState("Example birth chart");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [south, setSouth] = useState(false);
+  const [hindi, setHindi] = useState(false);
+  const controller = useRef<AbortController | null>(null);
+  const text = (en: string, hi: string) => hindi ? hi : en;
+  const field = (key: keyof typeof initial) => ({ value: form[key], onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm(prev => ({ ...prev, [key]: e.target.value })) });
+
+  async function calculate(values: typeof initial, current = false) {
+    controller.current?.abort();
+    const abort = new AbortController(); controller.current = abort;
+    setBusy(true); setError("");
+    try {
+      const response = await fetch("/api/positions", { method: "POST", headers: { "Content-Type": "application/json" }, signal: abort.signal,
+        body: JSON.stringify({ local_datetime: `${values.date}T${values.time}:00`, timezone: values.timezone, latitude: Number(values.latitude), longitude: Number(values.longitude), ayanamsa: values.ayanamsa, nodes: values.nodes, fold: values.fold === "" ? null : Number(values.fold) }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error?.details?.map((d: { message: string }) => d.message).join("; ") || data.error?.message || "Calculation failed");
+      setResult(data); setSelected(null); setChartName(current ? "Current sky · " + values.place : values.name.trim() || "Example birth chart");
+    } catch (e) { if (!abort.signal.aborted) setError(e instanceof Error ? e.message : "Unable to calculate chart"); }
+    finally { if (!abort.signal.aborted) setBusy(false); }
+  }
+  useEffect(() => { void calculate(initial); return () => controller.current?.abort(); }, []);
+  function submit(e: FormEvent) { e.preventDefault(); void calculate(form); }
+  function currentSky() {
+    const now = new Date();
+    const utc = now.toISOString();
+    void calculate({ ...form, date: utc.slice(0, 10), time: utc.slice(11, 16), timezone: "UTC", fold: "" }, true);
+  }
+  const active = result?.planets.find(p => p.name === selected);
+  const moon = result?.planets.find(p => p.name === "Moon");
+  const asc = result ? signs[Math.floor(result.ascendant_longitude / 30)] : "—";
+
+  return <div className="app-shell">
+    <aside className="sidebar"><a className="brand" href="/">✺ <span>jyotish<small>THE VEDIC ATLAS</small></span></a><div className="workspace-label">YOUR WORKSPACE</div><nav><a className="nav-active" href="#overview"><span>◈</span>{text("Birth chart", "जन्म कुंडली")}<span className="nav-dot" /></a><a href="#planetary"><span>☉</span>{text("Planetary positions", "ग्रह स्थिति")}</a><button onClick={currentSky} disabled={busy}><span>↗</span>{text("Current sky", "वर्तमान आकाश")}</button><a href="#birth-details"><span>⚙</span>{text("Calculation settings", "गणना सेटिंग")}</a></nav><div className="sidebar-bottom"><div className="orbit-mark">☼</div><h3>A little perspective,<br />written in the stars.</h3><p>Explore the sky. Discover the traditions. Stay curious.</p><div className="sidebar-foot"><span className="status-dot" /> SWISS EPHEMERIS ENGINE</div></div></aside>
+    <div className="main-shell"><header className="topbar"><span>{text("Your workspace", "आपका कार्यक्षेत्र")} <b>/</b> {text("Birth chart", "जन्म कुंडली")}</span><div><button className="language" onClick={() => setHindi(!hindi)}>{hindi ? "English" : "हिन्दी"}</button><span className="avatar">ॐ</span></div></header>
+    <main id="overview"><div className="page-heading"><div><div className="eyebrow">THE SKY AT YOUR FIRST BREATH</div><h1>{text("Your celestial blueprint", "आपकी जन्म कुंडली")}</h1><p>{text("A moment in time. A unique view of the cosmos.", "समय का एक पल। ब्रह्मांड का एक अनूठा दृश्य।")}</p></div><button className="outline-button" onClick={() => window.print()} disabled={!result}>↧ {text("Print / Save PDF", "प्रिंट / PDF")}</button></div>
+    <div className="dashboard-grid"><section className="panel birth-panel" id="birth-details"><div className="panel-heading"><div className="panel-icon">✧</div><div><h2>{text("Birth details", "जन्म विवरण")}</h2><p>{text("Begin with your moment", "अपने जन्म पल से शुरू करें")}</p></div></div><form onSubmit={submit}>
+      <label>{text("Full name", "पूरा नाम")}<input autoComplete="name" placeholder="Your name (optional)" maxLength={100} {...field("name")} /></label>
+      <div className="form-row"><label>{text("Date of birth", "जन्म तिथि")}<input type="date" required min="1200-01-01" max="2399-12-31" {...field("date")} /></label><label>{text("Birth time", "जन्म समय")}<input type="time" required {...field("time")} /></label></div>
+      <label>{text("Birthplace label", "जन्म स्थान")}<input required {...field("place")} /></label><p className="field-hint">Coordinates below determine the calculation. Place names are labels.</p>
+      <div className="form-row"><label>{text("Latitude", "अक्षांश")}<input required type="number" step="any" min="-89.999999" max="89.999999" {...field("latitude")} /></label><label>{text("Longitude", "देशांतर")}<input required type="number" step="any" min="-180" max="180" {...field("longitude")} /></label></div>
+      <label>{text("Time zone", "समय क्षेत्र")}<input required list="timezones" {...field("timezone")} /><datalist id="timezones">{["Asia/Kolkata", "America/New_York", "Europe/London", "Asia/Dubai", "Asia/Singapore", "Australia/Sydney", "UTC"].map(zone => <option key={zone} value={zone} />)}</datalist></label>
+      <div className="form-divider" /><div className="form-row"><label>{text("Ayanamsa", "अयनांश")}<select {...field("ayanamsa")}><option value="lahiri">Lahiri</option><option value="raman">Raman</option><option value="krishnamurti">Krishnamurti</option></select></label><label>{text("Lunar nodes", "चंद्र नोड")}<select {...field("nodes")}><option value="mean">Mean nodes</option><option value="true">True nodes</option></select></label></div>
+      <details><summary>Daylight saving time options</summary><label>Repeated local time<select {...field("fold")}><option value="">Ask if ambiguous</option><option value="0">Earlier occurrence</option><option value="1">Later occurrence</option></select></label></details>
+      <button className="primary-button" type="submit" disabled={busy}>{busy ? text("Calculating…", "गणना जारी…") : text("Generate birth chart", "कुंडली बनाएँ")} <span>→</span></button><p className="privacy-note">◇ Birth details are not saved to a database.</p>
+    </form></section>
+    <div className="results" aria-busy={busy} aria-live="polite">{error && <div className="error-banner" role="alert">{error}<button onClick={() => calculate(form)}>Retry</button></div>}
+      <div className="summary-grid">{[{ label: text("ASCENDANT", "लग्न"), value: asc, detail: result ? angle(result.ascendant_longitude) : "Awaiting calculation", icon: "↗" }, { label: text("MOON SIGN", "चंद्र राशि"), value: moon?.sign || "—", detail: moon ? `${moon.nakshatra} · Pada ${moon.pada}` : "Your inner landscape", icon: "☽" }, { label: text("AYANAMSA", "अयनांश"), value: result ? result.ayanamsa[0].toUpperCase() + result.ayanamsa.slice(1) : "—", detail: result ? `${result.ayanamsa_degrees.toFixed(4)}° · Sidereal zodiac` : "Sidereal zodiac", icon: "✧" }].map(item => <div className="summary-card" key={item.label}><span className="summary-icon">{item.icon}</span><small>{item.label}</small><h3>{item.value}</h3><p>{item.detail}</p></div>)}</div>
+      <section className="panel chart-panel"><div className="chart-heading"><div><div className="section-kicker">D1 · RASHI CHART</div><h2>{chartName}</h2></div><div className="segmented"><button className={!south ? "active" : ""} onClick={() => setSouth(false)}>North Indian</button><button className={south ? "active" : ""} onClick={() => setSouth(true)}>South Indian</button></div></div>
+        <div className="chart-content"><div className="chart-area">{result ? <KundaliChart planets={result.planets} ascendant={result.ascendant_longitude} south={south} selected={selected} onSelect={setSelected} /> : <div className="empty-chart"><span>✺</span><p>{busy ? "Mapping your sky…" : "Your chart will appear here"}</p></div>}</div><div className="chart-notes"><div className="chart-badge">SIDEREAL · WHOLE SIGN</div><h3>{active ? active.name : "Every placement tells a story."}</h3><p>{active ? `${active.name} is in ${active.sign}, house ${active.house}, in ${active.nakshatra} pada ${active.pada}.` : "Select a planet in your chart to explore its exact position and traditional classification."}</p>{active ? <div className="selected-details"><span>Longitude <b>{angle(active.degrees_in_sign)}</b></span><span>Motion <b>{active.motion}</b></span><span>Dignity <b>{active.dignity.replaceAll("_", " ")}</b></span></div> : <div className="chart-decoration">✧<span>☉</span>✧</div>}<div className="chart-timestamp"><small>CALCULATED MOMENT</small><span>{result ? result.local_time.replace("T", " · ") : "—"}</span><small>UTC</small><span>{result ? result.utc.replace("T", " · ") : "—"}</span></div></div></div><div className="chart-footer"><span><i className="status-dot" /> {result ? `${result.engine.name} ${result.engine.version}` : "Swiss Ephemeris"}</span><span>Click a planet to explore ↗</span></div>
+      </section></div></div>
+    <section className="panel planets-panel" id="planetary"><div className="table-heading"><div><div className="section-kicker">A CLOSER LOOK</div><h2>{text("Planetary positions", "ग्रह स्थिति")}</h2></div><span className="subtle-badge">9 GRAHAS · {result?.nodes === "true" ? "TRUE" : "MEAN"} NODES</span></div><div className="table-scroll"><table><thead><tr>{["Planet", "Sign & degree", "Nakshatra", "House", "Motion", "Dignity"].map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>{result?.planets.map(p => <tr key={p.name} className={selected === p.name ? "selected-row" : ""}><td><button className="planet-name" onClick={() => setSelected(p.name)}><span>{glyphs[p.name]}</span>{p.name}</button></td><td><strong>{p.sign}</strong><small>{angle(p.degrees_in_sign)}</small></td><td>{p.nakshatra}<small>Pada {p.pada}</small></td><td><span className="house-pill">{p.house}</span></td><td><span className={`motion ${p.motion}`}>{p.motion === "retrograde" ? "℞ Retrograde" : "↗ Direct"}</span><small>{p.daily_speed.toFixed(4)}° / day</small></td><td><span className={`dignity ${p.dignity}`}>{p.dignity.replaceAll("_", " ")}</span></td></tr>) || <tr><td colSpan={6} className="table-empty">{busy ? "Calculating planetary positions…" : "Generate a chart to see planetary positions."}</td></tr>}</tbody></table></div></section>
+    <footer className="page-footer"><span>✺ jyotish <b>Rooted in tradition. Calculated with precision.</b></span><p>Astronomical positions are calculated. Astrological classifications reflect traditional beliefs, not scientific predictions.</p></footer>
+    </main></div>
+  </div>;
+}
