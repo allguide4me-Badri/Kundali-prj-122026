@@ -72,3 +72,7 @@ Astronomical coordinates are numerical calculations; astrological dignities and 
 ## Divisional charts D1-D10
 
 The dashboard chart selector supports Rashi, Hora, Drekkana, Chaturthamsa, Panchamsa, Shashthamsa, Saptamsa, Ashtamsa, Navamsa and Dasamsa in both North and South Indian layouts. The chart and placement table use the selected division, including its own ascendant and whole-sign houses. Summary cards, motion and nakshatra remain explicitly natal. The positions API adds a `charts` array for all ten divisions. See [the documented calculation conventions](docs/calculations.md#d1-through-d10-divisional-charts), including the selected D5/D6/D8 variants and sensitivity to precise birth time.
+
+## Dasha details
+
+The dashboard Dasha section shows Moon-based Vimshottari: birth balance, Mahadasha, Antardasha and Pratyantardasha across 120 years after birth. Expand periods for details and choose a UTC date/time to find its active lords. Period dates display in the calculated birth timezone. The explicit year convention is 365.25 days; see [Dasha calculation rules](docs/calculations.md#vimshottari-dasha). Generate a chart with your own birth details to see your timeline; the initial chart is an example.
