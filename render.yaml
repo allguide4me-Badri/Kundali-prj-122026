@@ -1,0 +1,50 @@
+# Import this repository with Render > New > Blueprint.
+# Both services explicitly use the Free plan; no database is needed yet.
+envVarGroups:
+  - name: grahaved-testing
+    envVars:
+      - key: TZ
+        value: UTC
+
+services:
+  - type: web
+    name: grahaved-api
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: pip install -r requirements.lock.txt
+    startCommand: python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: grahaved-testing
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+  - type: web
+    name: grahaved-web
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: grahaved-testing
+      - key: NODE_VERSION
+        value: 22.17.0
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: BACKEND_URL
+        fromService:
+          name: grahaved-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
