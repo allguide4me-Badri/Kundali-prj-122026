@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/seo";
 import { ContactPage } from "../../components/contact";
-export const metadata:Metadata={title:"Contact Us",alternates:{canonical:"/contact"},description:"Contact Grahaved for app questions and feedback."};
+export const metadata=pageMetadata("/contact");
 export default function Page(){return <ContactPage />;}

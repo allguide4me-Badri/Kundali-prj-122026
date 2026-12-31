@@ -2,20 +2,24 @@
 
 import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useState, type ReactNode, type FormEvent } from "react";
 import { translateMessage, type Language } from "../lib/i18n";
+import { usePathname } from "next/navigation";
+import { pageInfo } from "../lib/seo";
 
 const LanguageContext = createContext<{language: Language; setLanguage: (language: Language) => void}>({language:"en",setLanguage:()=>{}});
 
 export function LanguageProvider({ children }: {children: ReactNode}) {
   const [language, setLanguage] = useState<Language>("en");
   const [ready, setReady] = useState(false);
+  const pathname=usePathname();
   useEffect(()=>{try {const saved=localStorage.getItem("grahaved.language");if(saved==="hi" || saved==="en")setLanguage(saved);}catch{}setReady(true);},[]);
   useEffect(()=>{
     document.documentElement.lang=language;
-    document.title=translateMessage(language,"Grahaved") + " · " + translateMessage(language,"Your celestial blueprint");
+    const info=pageInfo(pathname);
+    if(info)document.title=info.title[language]+" | "+translateMessage(language,"Grahaved");
     const description=document.querySelector('meta[name="description"]');
-    description?.setAttribute("content",translateMessage(language,"Vedic wisdom. A clearer view of your sky."));
+    if(info)description?.setAttribute("content",info.description[language]);
     if(ready){try{localStorage.setItem("grahaved.language",language);}catch{}}
-  },[language,ready]);
+  },[language,ready,pathname]);
   return <LanguageContext.Provider value={{language,setLanguage}}>{children}</LanguageContext.Provider>;
 }
 

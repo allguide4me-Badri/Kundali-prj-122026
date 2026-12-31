@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/seo";
 import { DailyDashboard } from "../../components/daily-dashboard";
 
-export const metadata: Metadata = {title:"Daily Panchang",alternates:{canonical:"/daily"},description:"Local Rahu Kalam, Panchang and sidereal planetary positions."};
+export const metadata=pageMetadata("/daily");
 export default function DailyPage() { return <DailyDashboard />; }

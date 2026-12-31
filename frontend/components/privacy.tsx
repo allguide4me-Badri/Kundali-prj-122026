@@ -1,0 +1,10 @@
+"use client";
+import { PublicHeader } from "./public-header";
+import { useLanguage } from "./language";
+export function PrivacyPage(){const {localize}=useLanguage();return localize(<main className="daily-shell"><PublicHeader /><article className="panel daily-intro privacy-copy"><h1>Privacy &amp; analytics</h1>
+  <h2>Chart and location inputs</h2><p>The app sends the coordinates, timezone, dates and calculation options needed to its calculation service. A birth name is used as a display label and is not part of the calculation request. Place search uses the selected country and query. Our application does not store a saved birth-profile history.</p>
+  <h2>Optional Google Analytics</h2><p>When a Google Analytics property is configured, you can allow or decline visitor analytics. The Google tag is not loaded before permission. If analytics is not configured, no Google Analytics tag is loaded and no visitor analytics is collected by this integration.</p><p>Our page-view events use public page names and paths. They do not include birth dates, birth times, coordinates, names, place-search text, generated reports or URL query strings. Google receives network and browser information when its tag is loaded; these events are not anonymous to the analytics provider.</p>
+  <h2>Your choices</h2><p>Your analytics preference and language choice are remembered in this browser. Use Analytics preferences in the page footer to change permission when analytics is available. Declining or withdrawing permission stops our analytics events. A browser Global Privacy Control signal keeps analytics disabled.</p><p>Advertising storage, advertising user data and advertising personalisation are not enabled by this integration. Visitor analytics is separate from the chart calculation service.</p>
+  <h2>Hosting and external services</h2><p>Hosting and network providers may process technical access logs to deliver and protect the site. Links to external references open other websites with their own privacy practices.</p>
+  <h2>Questions</h2><p><a href="/contact">Contact Us</a></p>
+</article></main>);}
