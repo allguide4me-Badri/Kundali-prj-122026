@@ -21,12 +21,18 @@ test("generated narratives translate variables without losing facts",()=>{
 });
 
 test("all static presentation text and accessible labels have Hindi translations",()=>{
- const files=["app/page.tsx","components/brand.tsx","components/chart.tsx","components/dasha.tsx","components/planet-details.tsx","components/insights.tsx","components/dosha-summary.tsx","components/yoga-summary.tsx","components/place-picker.tsx"];
+ const files=["app/page.tsx","components/brand.tsx","components/chart.tsx","components/dasha.tsx","components/planet-details.tsx","components/insights.tsx","components/dosha-summary.tsx","components/yoga-summary.tsx","components/journey.tsx","components/daily-dashboard.tsx","components/site-links.tsx","components/public-header.tsx","components/contact.tsx","components/learning.tsx","components/place-picker.tsx"];
  const missing=[];
- for(const file of files){const absolute=path.resolve(".",file);const source=ts.createSourceFile(file,fs.readFileSync(absolute,"utf8"),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);function visit(node){let text;if(ts.isJsxText(node))text=node.text.replace(/\s+/g," ").trim().replaceAll("&amp;","&");if(ts.isJsxAttribute(node)&&["aria-label","title","placeholder","alt"].includes(node.name.getText(source))&&node.initializer&&ts.isStringLiteral(node.initializer))text=node.initializer.text;if(text&&/[a-z]/i.test(text)&&!/^grahaved\.com$/i.test(text)&&/[a-z]/i.test(hi(text)))missing.push(file+": "+text);ts.forEachChild(node,visit);}visit(source);}
+ for(const file of files){const absolute=path.resolve(".",file);const source=ts.createSourceFile(file,fs.readFileSync(absolute,"utf8"),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);function visit(node){let text;if(ts.isJsxText(node))text=node.text.replace(/\s+/g," ").trim().replaceAll("&amp;","&");if(ts.isJsxAttribute(node)&&["aria-label","title","placeholder","alt"].includes(node.name.getText(source))&&node.initializer&&ts.isStringLiteral(node.initializer))text=node.initializer.text;if(text&&/[a-z]/i.test(text)&&!/^grahaved\.com(?:@gmail\.com)?$/i.test(text)&&/[a-z]/i.test(hi(text)))missing.push(file+": "+text);ts.forEachChild(node,visit);}visit(source);}
  assert.deepEqual(missing,[]);
 });
 
 test("errors and optional practices are localized",()=>{
  for(const value of ["Unknown IANA timezone","This local time does not exist due to a timezone transition","Ambiguous local time: specify fold 0 (earlier) or 1 (later)","The birth moment must be on or before the reference date at 12:00 UTC","Please complete this field.","Offer respectful service to older people or community workers; optional Saturday reflection.","Natural malefic (waning-Moon convention)","Summary copied. Birth name, birth time and coordinates are omitted."]){assert.doesNotMatch(hi(value),/[a-z]/i);assert.equal(translateMessage("en",value),value);}
+});
+
+
+test("all Panchang element names and weekday labels are Hindi",()=>{
+ const values=JSON.parse(fs.readFileSync(new URL('./fixtures/daily-labels.json',import.meta.url),'utf8'));
+ for(const value of values){assert.match(hi(value),/[\u0900-\u097f]/);assert.doesNotMatch(hi(value),/[a-z]/i,value);assert.equal(translateMessage('en',value),value);}
 });

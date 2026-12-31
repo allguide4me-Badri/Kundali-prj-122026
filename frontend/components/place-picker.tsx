@@ -5,10 +5,11 @@ import { useLanguage } from "./language";
 import countryCatalog from "../lib/countries.json";
 import type { GeoPlace, PlaceCountry } from "../lib/types";
 
-export function PlacePicker({country, query, selected, manual, onCountry, onQuery, onSelect, onManual}: {
+export function PlacePicker({country, query, selected, manual, onCountry, onQuery, onSelect, onManual, purpose = "birth"}: {
   country: string; query: string; selected: GeoPlace | null; manual: boolean;
   onCountry: (country: string) => void; onQuery: (query: string) => void;
   onSelect: (place: GeoPlace) => void; onManual: (manual: boolean) => void;
+  purpose?: "birth" | "daily";
 }) {
   const {language, localize, t} = useLanguage();
   const [localizedNames, setLocalizedNames] = useState(false);
@@ -51,9 +52,9 @@ export function PlacePicker({country, query, selected, manual, onCountry, onQuer
   },[country,query,manual,selected,reload]);
   function choose(place: GeoPlace){if(place.country_code!==country)return;setOpen(false);setResults([]);onSelect(place);}
   return localize(<div className="location-picker">
-    <label>Country / territory<select required value={country} onChange={e=>{setOpen(false);setResults([]);onCountry(e.target.value);}} aria-label="Birth country"><option value="">Select a country</option>{country && !countries.some(c=>c.code===country) && <option value={country} translate="no">{countryName(country)}</option>}{options.map(c=><option key={c.code} value={c.code} translate="no">{countryName(c.code)}</option>)}</select></label>
+    <label>Country / territory<select required value={country} onChange={e=>{setOpen(false);setResults([]);onCountry(e.target.value);}} aria-label={purpose === "daily" ? "Country" : "Birth country"}><option value="">Select a country</option>{country && !countries.some(c=>c.code===country) && <option value={country} translate="no">{countryName(country)}</option>}{options.map(c=><option key={c.code} value={c.code} translate="no">{countryName(c.code)}</option>)}</select></label>
     {countryError && <p className="location-error" role="alert">{countryError} <button type="button" onClick={()=>setReload(r=>r+1)}>Retry</button></p>}
-    <div className="place-combobox"><label>Birthplace<input required value={selected && !manual ? placeName(selected) : query} placeholder={manual ? "Enter the place name" : "Type a city or town"} disabled={!country} role={manual ? undefined : "combobox"} aria-label="Birthplace search" aria-autocomplete={manual ? undefined : "list"} aria-expanded={manual ? undefined : open && results.length>0} aria-controls={manual ? undefined : "birth-place-results"} aria-activedescendant={open && results[active] ? `place-${results[active].id}` : undefined} aria-describedby="place-search-hint" autoComplete="off" onFocus={()=>{if(results.length)setOpen(true);}} onBlur={()=>setOpen(false)} onChange={e=>{setResults([]);setOpen(true);setError("");onQuery(e.target.value);}} onKeyDown={e=>{
+    <div className="place-combobox"><label>{purpose === "daily" ? "Place" : "Birthplace"}<input required value={selected && !manual ? placeName(selected) : query} placeholder={manual ? "Enter the place name" : "Type a city or town"} disabled={!country} role={manual ? undefined : "combobox"} aria-label={purpose === "daily" ? "Place search" : "Birthplace search"} aria-autocomplete={manual ? undefined : "list"} aria-expanded={manual ? undefined : open && results.length>0} aria-controls={manual ? undefined : "birth-place-results"} aria-activedescendant={open && results[active] ? `place-${results[active].id}` : undefined} aria-describedby="place-search-hint" autoComplete="off" onFocus={()=>{if(results.length)setOpen(true);}} onBlur={()=>setOpen(false)} onChange={e=>{setResults([]);setOpen(true);setError("");onQuery(e.target.value);}} onKeyDown={e=>{
       if(manual)return;
       if(e.key==="ArrowDown" && results.length){e.preventDefault();setOpen(true);setActive(i=>open ? (i+1)%results.length : 0);}
       else if(e.key==="ArrowUp" && results.length){e.preventDefault();setOpen(true);setActive(i=>(i-1+results.length)%results.length);}

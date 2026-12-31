@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from threading import RLock
 
 import swisseph3 as swe
@@ -10,6 +10,49 @@ _LOCK = RLock()
 
 class SwissEphemeris:
     """Serialize settings and calls: safe even with process-global binding state."""
+
+    @staticmethod
+    def _jd(instant: datetime) -> float:
+        if instant.tzinfo is None or instant.utcoffset() is None:
+            raise ValueError("An aware datetime is required")
+        utc = instant.astimezone(timezone.utc)
+        if not 1200 <= utc.year <= 2399:
+            raise ValueError("Supported ephemeris interval is 1200-2399 UTC")
+        return swe.utc_to_jd(utc.year, utc.month, utc.day, utc.hour, utc.minute,
+                             utc.second + utc.microsecond / 1e6, swe.GREG_CAL)[1]
+
+    def solar_event(self, after: datetime, latitude: float, longitude: float, setting=False):
+        """Hindu disc-centre/geocentric/no-refraction event; sea-level flat horizon."""
+        with _LOCK:
+            try:
+                status, times = swe.rise_trans(self._jd(after), swe.SUN,
+                    (swe.CALC_SET if setting else swe.CALC_RISE) | swe.BIT_HINDU_RISING,
+                    (longitude, latitude, 0), flags=swe.FLG_SWIEPH)
+                if status == -2:
+                    return None
+                if status != 0:
+                    raise RuntimeError("Sunrise or sunset calculation failed")
+                y, m, d, h, minute, second = swe.jdut1_to_utc(times[0], swe.GREG_CAL)
+                return datetime(y, m, d, h, minute, tzinfo=timezone.utc) + timedelta(seconds=second)
+            except swe.Error as exc:
+                raise RuntimeError("Sunrise or sunset calculation failed") from exc
+
+    def luminaries_at(self, instant: datetime, ayanamsa: Ayanamsa) -> tuple[float, float]:
+        mode = {Ayanamsa.LAHIRI: swe.SIDM_LAHIRI, Ayanamsa.RAMAN: swe.SIDM_RAMAN,
+                Ayanamsa.KRISHNAMURTI: swe.SIDM_KRISHNAMURTI}[ayanamsa]
+        with _LOCK:
+            swe.set_sid_mode(mode)
+            jd = self._jd(instant)
+            result = []
+            for body in (swe.SUN, swe.MOON):
+                try:
+                    values, flags = swe.calc_ut(jd, body, swe.FLG_SWIEPH | swe.FLG_SIDEREAL)
+                except swe.Error as exc:
+                    raise RuntimeError("Panchang calculation failed") from exc
+                if flags & swe.FLG_SWIEPH != swe.FLG_SWIEPH:
+                    raise RuntimeError("Requested Swiss ephemeris backend unavailable")
+                result.append(values[0] % 360)
+            return tuple(result)
 
     def calculate(self, instant: datetime, latitude: float, longitude: float,
                   ayanamsa: Ayanamsa, nodes: NodeMode) -> Sky:

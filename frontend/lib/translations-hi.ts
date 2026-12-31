@@ -104,3 +104,66 @@ Object.assign(HI, {
 "Yoga positional rules: chapters 11.2 and 11.4":"योगों के स्थिति नियम: अध्याय ११.२ और ११.४"
 });
 Object.assign(HI, {"Qualifying signs:":"मान्य राशियाँ:"});
+Object.assign(HI, {
+"Your yearly journey: career, family and wellbeing":"आपकी वार्षिक यात्रा: करियर, परिवार और कुशलता",
+"Select a year to explore its planning themes and exact evidence. Past years are reflection prompts, not claims about what happened.":"योजना के विषय और सटीक आधार देखने के लिए वर्ष चुनें। पिछले वर्षों के विषय चिंतन के संकेत हैं, घटी हुई घटनाओं के दावे नहीं।",
+"The bars show the share of covered Dasha time linked to selected natal houses. A longer bar means more time linked to that topic, not a better year or a predicted outcome. Career and family can overlap.":"स्तंभ चुने हुए जन्म भावों से जुड़े उपलब्ध दशा समय का हिस्सा दिखाते हैं। बड़ा स्तंभ उस विषय से अधिक समय का संबंध बताता है, बेहतर वर्ष या निश्चित परिणाम नहीं। करियर और परिवार के समय में समान अवधि शामिल हो सकती है।",
+"Yearly journey graph":"वार्षिक यात्रा का आलेख", "Selected year details":"चुने गए वर्ष का विवरण",
+"No data":"जानकारी उपलब्ध नहीं", "Review":"समीक्षा", "Outlook":"आगामी अवधि", "Career":"करियर", "Family":"परिवार", "Wellbeing":"कुशलता", "Routine planning":"दिनचर्या की योजना", "Health and wellbeing":"स्वास्थ्य और कुशलता",
+"Linked Dasha time:":"संबंधित दशा समय:",
+"Review skills, work routines, responsibilities and professional connections. This measure does not predict a promotion, income or job loss.":"कौशल, काम की दिनचर्या, जिम्मेदारियों और व्यावसायिक संबंधों की समीक्षा करें। यह माप पदोन्नति, आय या नौकरी जाने की भविष्यवाणी नहीं करता।",
+"Plan time for home, communication and close relationships. This measure does not predict marriage, children or family conflict.":"घर, संवाद और निकट संबंधों के लिए समय की योजना बनाएँ। यह माप विवाह, संतान या पारिवारिक मतभेद की भविष्यवाणी नहीं करता।",
+"Use this year to review rest, balanced routines and the care recommended by your clinician. Astrology cannot determine health status or predict illness, lifespan or recovery. No health score is calculated.":"इस वर्ष आराम, संतुलित दिनचर्या और चिकित्सक द्वारा सुझाई देखभाल की समीक्षा करें। ज्योतिष स्वास्थ्य स्थिति तय नहीं कर सकता और बीमारी, आयु या स्वस्थ होने की भविष्यवाणी नहीं कर सकता। स्वास्थ्य का कोई अंक नहीं बनाया गया है।",
+"Dasha themes for reflection":"चिंतन के लिए दशा के विषय", "Why does the graph look like this?":"आलेख ऐसा क्यों दिखाई देता है?",
+"Career uses natal houses 2, 6, 10 and 11. Family uses houses 2, 4 and 7. These are editorial topic groups, not a validated prediction model.":"करियर में जन्म भाव २, ६, १० और ११ लिए गए हैं। परिवार में भाव २, ४ और ७ लिए गए हैं। ये विषय प्रस्तुत करने के लिए चुने गए समूह हैं, प्रमाणित भविष्यवाणी पद्धति नहीं।",
+"Each Dasha segment counts once per topic if either its Mahadasha or Antardasha lord occupies one of that topic's houses. Percentages use only the covered part of the year. Zero means no link under this rule, not a bad year.":"यदि महादशा या अंतर्दशा स्वामी उस विषय के किसी भाव में हो, तो दशा खंड को उस विषय में एक बार गिना जाता है। प्रतिशत वर्ष के केवल उपलब्ध भाग पर आधारित हैं। शून्य का अर्थ इस नियम में संबंध न मिलना है, खराब वर्ष नहीं।",
+"Covered part of this interval:":"इस अवधि का उपलब्ध भाग:", "Saturn context for this year":"इस वर्ष का शनि संदर्भ",
+"Saturn transit dates are context, not evidence of a career, family or health event.":"शनि गोचर की तिथियाँ संदर्भ हैं, करियर, परिवार या स्वास्थ्य संबंधी घटना का प्रमाण नहीं।",
+"No personal journey reading is assigned outside the available birth-to-120-year Dasha coverage.":"जन्म से १२० वर्ष तक की उपलब्ध दशा अवधि के बाहर व्यक्तिगत यात्रा का विश्लेषण नहीं दिया गया है।"
+});
+Object.assign(HI, {
+"Daily Panchang":"दैनिक पंचांग", "Daily page navigation":"दैनिक पृष्ठ के विकल्प", "YOUR LOCAL SKY":"आपके स्थान का आकाश",
+"Daily Panchang & planetary state":"दैनिक पंचांग और ग्रह स्थिति",
+"Choose a place and local date for Rahu Kalam and Panchang. Planetary positions use the selected local time; Panchang uses sunrise when available.":"राहुकाल और पंचांग के लिए स्थान और स्थानीय तिथि चुनें। ग्रह स्थिति चुने गए स्थानीय समय की है; सूर्योदय उपलब्ध होने पर पंचांग उसी समय का है।",
+"Place, date and calculation settings":"स्थान, तिथि और गणना के विकल्प", "Local date":"स्थानीय तिथि", "Planetary snapshot time":"ग्रह स्थिति का समय",
+"IANA timezone":"समय क्षेत्र का मानक नाम", "DST overlap":"दोहराए गए स्थानीय समय का विकल्प", "Ask if ambiguous":"समय अस्पष्ट होने पर पूछें", "Earlier occurrence":"पहली बार वाला समय", "Later occurrence":"दूसरी बार वाला समय",
+"Mean nodes":"माध्य राहु-केतु", "True nodes":"वास्तविक राहु-केतु", "Calculating daily sky...":"दैनिक आकाश की गणना हो रही है...", "Show daily Panchang":"दैनिक पंचांग दिखाएँ",
+"Rahu Kalam & daylight":"राहुकाल और दिन का प्रकाश", "Sunrise":"सूर्योदय", "Sunset":"सूर्यास्त", "Rahu Kalam":"राहुकाल", "Unavailable":"उपलब्ध नहीं", "Daytime eighth:":"दिन का आठवाँ भाग:",
+"No usable local sunrise-to-sunset interval. Rahu Kalam is unavailable for this date and place.":"सूर्योदय से सूर्यास्त तक उपयुक्त स्थानीय अवधि नहीं मिली। इस तिथि और स्थान के लिए राहुकाल उपलब्ध नहीं है।",
+"Rahu Kalam is a traditional timing convention, not evidence that an activity is unsafe or will fail.":"राहुकाल समय चुनने की पारंपरिक पद्धति है; यह किसी कार्य के असुरक्षित होने या विफल होने का प्रमाण नहीं है।",
+"Five Panchang elements":"पंचांग के पाँच अंग", "Calculation basis:":"गणना का आधार:", "Vara / weekday":"वार", "Tithi":"तिथि", "Nitya Yoga":"नित्य योग", "Karana":"करण", "Ends at:":"समाप्ति:",
+"End times are the next change after the calculation basis and may fall on the next date. Nitya Yoga is a daily Sun-Moon angle, distinct from natal yogas.":"समाप्ति का समय गणना के आधार समय के बाद अगला परिवर्तन है और अगली तिथि पर भी हो सकता है। नित्य योग सूर्य-चंद्र के दैनिक कोण पर आधारित है, जन्म कुंडली के योगों से अलग है।",
+"Planetary state at selected time":"चुने गए समय की ग्रह स्थिति", "Degrees in sign":"राशि में अंश", "Speed (degrees/day)":"गति (अंश प्रतिदिन)", "Sign dignity":"राशि-स्तर का वर्गीकरण",
+"Daily calculation method & sources":"दैनिक गणना की पद्धति और स्रोत",
+"Flat sea-level horizon; local terrain and weather are not modelled. Timings can differ from almanacs using atmospheric refraction, elevation or another ayanamsa. Festival and fasting rules are not calculated.":"समुद्र तल पर समतल क्षितिज लिया गया है; स्थानीय भूभाग और मौसम शामिल नहीं हैं। वायुमंडलीय अपवर्तन, ऊँचाई या अलग अयनांश लेने वाले पंचांगों से समय भिन्न हो सकता है। त्योहार और व्रत के नियम नहीं जाँचे गए हैं।",
+"Rahu Kalam divides sunrise-to-sunset into eight equal parts. Monday through Sunday use parts 2, 7, 5, 6, 4, 3 and 8.":"राहुकाल के लिए सूर्योदय से सूर्यास्त तक समय के आठ बराबर भाग होते हैं। सोमवार से रविवार तक क्रमशः भाग २, ७, ५, ६, ४, ३ और ८ लिए जाते हैं।",
+"Tithi uses Moon minus Sun in 12-degree parts; karana uses 6-degree parts. Nakshatra uses the sidereal Moon; Nitya Yoga uses the sidereal Sun-Moon sum in 27 equal parts.":"तिथि के लिए चंद्र-सूर्य अंतर के १२ अंश और करण के लिए ६ अंश के भाग लिए जाते हैं। नक्षत्र निरयन चंद्र पर और नित्य योग निरयन सूर्य-चंद्र के योग के २७ बराबर भागों पर आधारित है।",
+"Planetary dignity is a limited sign-level classification, not a health, luck or strength score.":"ग्रह का उच्च-नीच वर्गीकरण केवल राशि-स्तर तक सीमित है; यह स्वास्थ्य, भाग्य या बल का अंक नहीं है।",
+"Swiss Ephemeris documentation":"स्विस एफेमेरिस प्रलेखन", "Rashtriya Panchanga explanation":"राष्ट्रीय पंचांग का विवरण", "Rahu Kalam convention":"राहुकाल की पद्धति",
+"Hindu disc centre; no refraction; geocentric; sea-level flat horizon":"पारंपरिक सूर्य-बिंब केंद्र; बिना अपवर्तन; भूकेन्द्रीय; समुद्र तल पर समतल क्षितिज",
+"Selected time; no local sunrise":"चुना गया समय; स्थानीय सूर्योदय उपलब्ध नहीं", "Daily Panchang supports local dates from 1201 through 2398":"दैनिक पंचांग में स्थानीय तिथियाँ वर्ष १२०१ से २३९८ तक समर्थित हैं",
+"Sunrise or sunset calculation failed":"सूर्योदय या सूर्यास्त की गणना नहीं हो सकी", "Panchang calculation failed":"पंचांग की गणना नहीं हो सकी", "Panchang boundary was not found in the search window":"खोज अवधि में पंचांग का अगला परिवर्तन नहीं मिला",
+"Monday":"सोमवार", "Tuesday":"मंगलवार", "Wednesday":"बुधवार", "Thursday":"गुरुवार", "Friday":"शुक्रवार", "Saturday":"शनिवार", "Sunday":"रविवार",
+"Shukla Paksha":"शुक्ल पक्ष", "Krishna Paksha":"कृष्ण पक्ष", "Pratipada":"प्रतिपदा", "Dwitiya":"द्वितीया", "Tritiya":"तृतीया", "Chaturthi":"चतुर्थी", "Panchami":"पंचमी", "Shashthi":"षष्ठी", "Saptami":"सप्तमी", "Ashtami":"अष्टमी", "Navami":"नवमी", "Dashami":"दशमी", "Ekadashi":"एकादशी", "Dwadashi":"द्वादशी", "Trayodashi":"त्रयोदशी", "Chaturdashi":"चतुर्दशी", "Purnima":"पूर्णिमा", "Amavasya":"अमावस्या",
+"Vishkambha":"विष्कम्भ", "Priti":"प्रीति", "Ayushman":"आयुष्मान", "Saubhagya":"सौभाग्य", "Shobhana":"शोभन", "Atiganda":"अतिगण्ड", "Sukarma":"सुकर्मा", "Dhriti":"धृति", "Shula":"शूल", "Ganda":"गण्ड", "Vriddhi":"वृद्धि", "Dhruva":"ध्रुव", "Vyaghata":"व्याघात", "Harshana":"हर्षण", "Vajra":"वज्र", "Siddhi":"सिद्धि", "Vyatipata":"व्यतीपात", "Variyana":"वरीयान", "Parigha":"परिघ", "Shiva":"शिव", "Siddha":"सिद्ध", "Sadhya":"साध्य", "Shubha":"शुभ", "Shukla":"शुक्ल", "Brahma":"ब्रह्म", "Indra":"इन्द्र", "Vaidhriti":"वैधृति",
+"Bava":"बव", "Balava":"बालव", "Kaulava":"कौलव", "Taitila":"तैतिल", "Garaja":"गर", "Vanija":"वणिज", "Vishti":"विष्टि", "Kimstughna":"किंस्तुघ्न", "Shakuni":"शकुनि", "Chatushpada":"चतुष्पद", "Naga":"नाग"
+});
+Object.assign(HI, {"GMT":"ग्रीनिच"});
+Object.assign(HI, {"Country":"देश", "Place":"स्थान", "Place search":"स्थान खोजें"});
+Object.assign(HI, {"not_assigned":"निर्धारित नहीं"});
+Object.assign(HI, {
+"Learn Vedic Astrology":"वैदिक ज्योतिष सीखें", "Learning overview":"अध्ययन का परिचय", "Contact Us":"संपर्क करें", "Site navigation":"वेबसाइट के विकल्प",
+"GET IN TOUCH":"हमसे जुड़ें", "Questions about Grahaved, feedback or a calculation issue? Email us with the page name and a short description so we can understand your request.":"ग्रहवेद के बारे में प्रश्न, सुझाव या गणना संबंधी समस्या हो तो पृष्ठ का नाम और संक्षिप्त विवरण ईमेल करें, ताकि हम आपकी बात समझ सकें।",
+"Email":"ईमेल", "Your email app will open when you select the address.":"पता चुनने पर आपका ईमेल ऐप खुलेगा।", "Explore the learning guide":"अध्ययन मार्गदर्शिका देखें", "Back to your chart":"अपनी कुंडली पर लौटें",
+"UNDERSTAND YOUR CHART":"अपनी कुंडली समझें", "Start with the foundations of a kundali, then explore houses, planets and chart relationships at your own pace.":"कुंडली की बुनियाद से शुरुआत करें, फिर अपनी गति से भाव, ग्रह और उनके संबंध समझें।",
+"These lessons explain traditional Jyotisha concepts, not scientifically established predictions or guarantees.":"ये पाठ पारंपरिक ज्योतिष की अवधारणाएँ समझाते हैं, वैज्ञानिक रूप से स्थापित भविष्यवाणियाँ या गारंटी नहीं।",
+"Learning topics":"अध्ययन के विषय", "Sources and further reading":"स्रोत और आगे का अध्ययन", "Previous lesson":"पिछला पाठ", "Next lesson":"अगला पाठ", "Lesson":"पाठ", "Open lesson":"पाठ खोलें",
+"Explore houses and their lords":"भाव और उनके स्वामी समझें", "This is a teaching example, not your personal birth chart. Change the ascendant to see the house sign and lord change.":"यह समझाने का उदाहरण है, आपकी व्यक्तिगत जन्म कुंडली नहीं। लग्न बदलकर भाव की राशि और उसके स्वामी का बदलाव देखें।",
+"Example ascendant":"उदाहरण का लग्न", "Select a house":"भाव चुनें", "Sign in this example":"इस उदाहरण में राशि", "House lord":"भाव स्वामी", "Common significator examples":"सामान्य कारक के उदाहरण",
+"Significators are topic examples, not permanent occupants or universal house rulers. Traditions may use additional significators.":"कारक विषय के उदाहरण हैं, स्थायी स्थित ग्रह या सभी कुंडलियों के भाव स्वामी नहीं। परंपराओं में अन्य कारक भी लिए जा सकते हैं।",
+"All twelve house themes":"बारहों भावों के विषय", "Explore house groups":"भाव समूह समझें", "Select a house group":"भाव समूह चुनें", "House group counting diagram":"भाव समूह की गिनती का चित्र", "Houses:":"भाव:",
+"Count from the reference house; this diagram is not a birth chart or a strength score.":"संदर्भ भाव से गिनें; यह चित्र जन्म कुंडली या बल का अंक नहीं है।",
+"Natural friendship reference":"नैसर्गिक मैत्री की तालिका", "Ownership and dignity reference":"स्वामित्व और उच्च-नीच की तालिका", "Natural friends":"नैसर्गिक मित्र", "Natural neutrals":"नैसर्गिक सम", "Natural enemies":"नैसर्गिक शत्रु", "Own signs":"स्वराशियाँ", "Exaltation sign":"उच्च राशि", "Deepest exaltation degree":"परम उच्च अंश", "Debilitation sign":"नीच राशि", "None in this table":"इस तालिका में कोई नहीं",
+"Rahu and Ketu are not assigned universal ownership, friendship or exaltation here because traditions disagree. This reference does not add a full strength or compound-friendship calculation to your report.":"परंपराओं में मतभेद होने के कारण यहाँ राहु और केतु का सार्वभौमिक स्वामित्व, मैत्री या उच्च राशि निर्धारित नहीं की गई है। यह संदर्भ आपके विश्लेषण में पूर्ण बल या पंचधा मैत्री की गणना नहीं जोड़ता।"
+});
+Object.assign(HI, {"Planetary themes":"ग्रहों के विषय"});

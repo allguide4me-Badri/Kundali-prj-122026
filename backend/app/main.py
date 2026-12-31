@@ -4,6 +4,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from app.api.schemas import InsightsRequest, PositionRequest
 from app.application.insights import InsightsService
+from app.application.daily import DailyService
 from app.application.positions import PositionService
 from app.infrastructure.swiss import SwissEphemeris
 
@@ -43,6 +44,11 @@ def positions(request: PositionRequest, service: PositionService = Depends(get_p
 @app.post("/api/v1/charts/insights")
 def insights(request: InsightsRequest):
     return InsightsService().execute(request)
+
+
+@app.post("/api/v1/daily")
+def daily(request: PositionRequest):
+    return DailyService().execute(request)
 
 
 @app.get("/api/v1/places/countries")

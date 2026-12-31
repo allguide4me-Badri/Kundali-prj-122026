@@ -3,6 +3,7 @@
 import { useLanguage } from "./language";
 import { DoshaSummary } from "./dosha-summary";
 import { YogaSummary } from "./yoga-summary";
+import { Journey } from "./journey";
 
 import { useEffect, useRef, useState } from "react";
 import type { BirthRequest, InsightsReport } from "../lib/types";
@@ -63,6 +64,7 @@ export function InsightsPanel({ birthRequest, chartLabel, chartBusy, customChart
       {notice && <p className="report-notice" role="status">{notice}</p>}
       <DoshaSummary patterns={report.patterns} />
       <YogaSummary yogas={report.patterns.yogas} />
+      <Journey key={`${report.birth}-${report.reference}`} report={report} />
       <div className="insights-summary">
         <article><small>DASHA AT REFERENCE TIME</small><h3>{report.current_dasha.map(p=>p.lord).join(" / ") || "Outside Dasha coverage"}</h3><p>Mahadasha / Antardasha / Pratyantardasha. Fixed {report.year_days}-day year.</p></article>
         <article><small>SHANI SADE SATI</small><h3>{report.sade_sati.active ? `${report.sade_sati.phase} phase active` : "Not active"}</h3><p>Saturn in {report.sade_sati.saturn_sign}, house {report.sade_sati.house_from_moon} from natal Moon in {report.sade_sati.natal_moon_sign}.</p>{report.sade_sati.dhaiya_active && <p>Separate Dhaiya / Ashtama Shani sign condition: Saturn is in the fourth or eighth sign from the Moon.</p>}</article>
