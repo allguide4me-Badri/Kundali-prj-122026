@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import { test } from "node:test";
 import fs from "node:fs";
 import path from "node:path";
@@ -11,7 +11,7 @@ const {translateMessage,hindiDigits}=load(new URL("../lib/i18n.ts",import.meta.u
 const hi=s=>translateMessage("hi",s);
 
 test("Hindi covers all planet, sign, nakshatra and varga labels",()=>{
- for(const value of ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu","Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces","Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati","Rashi","Hora","Drekkana","Chaturthamsa","Panchamsa","Shashthamsa","Saptamsa","Ashtamsa","Navamsa","Dasamsa"]){assert.match(hi(value),/[\u0900-\u097f]/);assert.doesNotMatch(hi(value),/[a-z]/i);assert.equal(translateMessage("en",value),value);}
+ for(const value of ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu","Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces","Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati","Rashi","Hora","Drekkana","Chaturthamsa","Panchamsa","Shashthamsa","Saptamsa","Ashtamsa","Navamsa","Dasamsa","Rudramsa","Dwadasamsa","D11","D12","Rudramsa: mirror natal sign from Aries, then count forward","Dwadasamsa: count forward from the natal sign"]){assert.match(hi(value),/[\u0900-\u097f]/);assert.doesNotMatch(hi(value),/[a-z]/i);assert.equal(translateMessage("en",value),value);}
 });
 
 test("generated narratives translate variables without losing facts",()=>{
@@ -21,7 +21,7 @@ test("generated narratives translate variables without losing facts",()=>{
 });
 
 test("all static presentation text and accessible labels have Hindi translations",()=>{
- const files=["app/page.tsx","components/brand.tsx","components/chart.tsx","components/dasha.tsx","components/planet-details.tsx","components/insights.tsx"];
+ const files=["app/page.tsx","components/brand.tsx","components/chart.tsx","components/dasha.tsx","components/planet-details.tsx","components/insights.tsx","components/place-picker.tsx"];
  const missing=[];
  for(const file of files){const absolute=path.resolve(".",file);const source=ts.createSourceFile(file,fs.readFileSync(absolute,"utf8"),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);function visit(node){let text;if(ts.isJsxText(node))text=node.text.replace(/\s+/g," ").trim().replaceAll("&amp;","&");if(ts.isJsxAttribute(node)&&["aria-label","title","placeholder","alt"].includes(node.name.getText(source))&&node.initializer&&ts.isStringLiteral(node.initializer))text=node.initializer.text;if(text&&/[a-z]/i.test(text)&&!/^grahaved\.com$/i.test(text)&&/[a-z]/i.test(hi(text)))missing.push(file+": "+text);ts.forEachChild(node,visit);}visit(source);}
  assert.deepEqual(missing,[]);

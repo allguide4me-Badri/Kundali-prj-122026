@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { afterEach, test } from "node:test";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+const require=createRequire(import.meta.url), ts=require('typescript');
+const compiled=ts.transpileModule(fs.readFileSync(new URL('../lib/place-proxy.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
+const module={exports:{}};new Function('exports','module',compiled)(module.exports,module);
+const {forwardPlaceRequest}=module.exports;
+const originalFetch=globalThis.fetch, originalBackend=process.env.BACKEND_URL, originalRender=process.env.RENDER;
+afterEach(()=>{globalThis.fetch=originalFetch;for(const [key,value] of [['BACKEND_URL',originalBackend],['RENDER',originalRender]]){if(value===undefined)delete process.env[key];else process.env[key]=value;}});
+test('country endpoint forwards only to the configured backend',async()=>{process.env.BACKEND_URL='https://example-api.onrender.com/';globalThis.fetch=async(url)=>{assert.equal(url,'https://example-api.onrender.com/api/v1/places/countries');return Response.json({countries:[{code:'IN'}]});};const r=await forwardPlaceRequest(new Request('http://localhost/api/places/countries'),'countries');assert.equal(r.status,200);assert.equal((await r.json()).countries[0].code,'IN');});
+test('place search forwards country and encoded text without allowing arbitrary targets',async()=>{process.env.BACKEND_URL='https://example-api.onrender.com';globalThis.fetch=async(url,options)=>{const parsed=new URL(url);assert.equal(parsed.origin,'https://example-api.onrender.com');assert.equal(parsed.pathname,'/api/v1/places/search');assert.equal(parsed.searchParams.get('country'),'US');assert.equal(parsed.searchParams.get('q'),'New York');assert.equal(parsed.searchParams.get('limit'),'10');assert.equal(options.cache,'no-store');return Response.json({results:[{latitude:40.71,longitude:-74.01,timezone:'America/New_York'}]});};const r=await forwardPlaceRequest(new Request('http://localhost/api/places/search?country=US&q=New%20York&target=https://bad.example'),'search');assert.equal((await r.json()).results[0].longitude,-74.01);});
+test('place search preserves validation errors',async()=>{process.env.BACKEND_URL='https://example-api.onrender.com';globalThis.fetch=async()=>Response.json({error:{message:'Choose a valid country'}},{status:422});assert.equal((await forwardPlaceRequest(new Request('http://localhost?country=XX&q=Delhi'),'search')).status,422);});
+test('place search provides a manual fallback message on outages',async()=>{process.env.BACKEND_URL='https://example-api.onrender.com';globalThis.fetch=async()=>{throw new Error('unavailable');};const r=await forwardPlaceRequest(new Request('http://localhost?country=IN&q=Delhi'),'search');assert.equal(r.status,503);assert.match((await r.json()).error.message,/manually/);});

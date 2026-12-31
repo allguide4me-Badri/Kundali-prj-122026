@@ -1,0 +1,1262 @@
+[
+  {
+    "code": "AF",
+    "name": "Afghanistan",
+    "places": 320
+  },
+  {
+    "code": "AX",
+    "name": "Aland Islands",
+    "places": 21
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "places": 419
+  },
+  {
+    "code": "DZ",
+    "name": "Algeria",
+    "places": 353
+  },
+  {
+    "code": "AS",
+    "name": "American Samoa",
+    "places": 28
+  },
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "places": 20
+  },
+  {
+    "code": "AO",
+    "name": "Angola",
+    "places": 565
+  },
+  {
+    "code": "AI",
+    "name": "Anguilla",
+    "places": 14
+  },
+  {
+    "code": "AQ",
+    "name": "Antarctica",
+    "places": 0
+  },
+  {
+    "code": "AG",
+    "name": "Antigua and Barbuda",
+    "places": 41
+  },
+  {
+    "code": "AR",
+    "name": "Argentina",
+    "places": 1205
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "places": 625
+  },
+  {
+    "code": "AW",
+    "name": "Aruba",
+    "places": 14
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "places": 4902
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "places": 3074
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "places": 247
+  },
+  {
+    "code": "BS",
+    "name": "Bahamas",
+    "places": 37
+  },
+  {
+    "code": "BH",
+    "name": "Bahrain",
+    "places": 12
+  },
+  {
+    "code": "BD",
+    "name": "Bangladesh",
+    "places": 297
+  },
+  {
+    "code": "BB",
+    "name": "Barbados",
+    "places": 16
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "places": 318
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "places": 2256
+  },
+  {
+    "code": "BZ",
+    "name": "Belize",
+    "places": 139
+  },
+  {
+    "code": "BJ",
+    "name": "Benin",
+    "places": 87
+  },
+  {
+    "code": "BM",
+    "name": "Bermuda",
+    "places": 12
+  },
+  {
+    "code": "BT",
+    "name": "Bhutan",
+    "places": 35
+  },
+  {
+    "code": "BO",
+    "name": "Bolivia",
+    "places": 184
+  },
+  {
+    "code": "BQ",
+    "name": "Bonaire, Saint Eustatius and Saba ",
+    "places": 10
+  },
+  {
+    "code": "BA",
+    "name": "Bosnia and Herzegovina",
+    "places": 322
+  },
+  {
+    "code": "BW",
+    "name": "Botswana",
+    "places": 139
+  },
+  {
+    "code": "BV",
+    "name": "Bouvet Island",
+    "places": 0
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "places": 5905
+  },
+  {
+    "code": "IO",
+    "name": "British Indian Ocean Territory",
+    "places": 2
+  },
+  {
+    "code": "VG",
+    "name": "British Virgin Islands",
+    "places": 2
+  },
+  {
+    "code": "BN",
+    "name": "Brunei",
+    "places": 63
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "places": 334
+  },
+  {
+    "code": "BF",
+    "name": "Burkina Faso",
+    "places": 118
+  },
+  {
+    "code": "BI",
+    "name": "Burundi",
+    "places": 33
+  },
+  {
+    "code": "CV",
+    "name": "Cabo Verde",
+    "places": 228
+  },
+  {
+    "code": "KH",
+    "name": "Cambodia",
+    "places": 344
+  },
+  {
+    "code": "CM",
+    "name": "Cameroon",
+    "places": 145
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "places": 3641
+  },
+  {
+    "code": "KY",
+    "name": "Cayman Islands",
+    "places": 72
+  },
+  {
+    "code": "CF",
+    "name": "Central African Republic",
+    "places": 51
+  },
+  {
+    "code": "TD",
+    "name": "Chad",
+    "places": 74
+  },
+  {
+    "code": "CL",
+    "name": "Chile",
+    "places": 315
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "places": 16056
+  },
+  {
+    "code": "CX",
+    "name": "Christmas Island",
+    "places": 1
+  },
+  {
+    "code": "CC",
+    "name": "Cocos Islands",
+    "places": 1
+  },
+  {
+    "code": "CO",
+    "name": "Colombia",
+    "places": 1180
+  },
+  {
+    "code": "KM",
+    "name": "Comoros",
+    "places": 119
+  },
+  {
+    "code": "CK",
+    "name": "Cook Islands",
+    "places": 2
+  },
+  {
+    "code": "CR",
+    "name": "Costa Rica",
+    "places": 137
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "places": 1215
+  },
+  {
+    "code": "CU",
+    "name": "Cuba",
+    "places": 211
+  },
+  {
+    "code": "CW",
+    "name": "Curacao",
+    "places": 15
+  },
+  {
+    "code": "CY",
+    "name": "Cyprus",
+    "places": 132
+  },
+  {
+    "code": "CZ",
+    "name": "Czechia",
+    "places": 2791
+  },
+  {
+    "code": "CD",
+    "name": "Democratic Republic of the Congo",
+    "places": 120
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "places": 522
+  },
+  {
+    "code": "DJ",
+    "name": "Djibouti",
+    "places": 32
+  },
+  {
+    "code": "DM",
+    "name": "Dominica",
+    "places": 21
+  },
+  {
+    "code": "DO",
+    "name": "Dominican Republic",
+    "places": 214
+  },
+  {
+    "code": "EC",
+    "name": "Ecuador",
+    "places": 542
+  },
+  {
+    "code": "EG",
+    "name": "Egypt",
+    "places": 262
+  },
+  {
+    "code": "SV",
+    "name": "El Salvador",
+    "places": 102
+  },
+  {
+    "code": "GQ",
+    "name": "Equatorial Guinea",
+    "places": 28
+  },
+  {
+    "code": "ER",
+    "name": "Eritrea",
+    "places": 19
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "places": 218
+  },
+  {
+    "code": "SZ",
+    "name": "Eswatini",
+    "places": 25
+  },
+  {
+    "code": "ET",
+    "name": "Ethiopia",
+    "places": 257
+  },
+  {
+    "code": "FK",
+    "name": "Falkland Islands",
+    "places": 1
+  },
+  {
+    "code": "FO",
+    "name": "Faroe Islands",
+    "places": 35
+  },
+  {
+    "code": "FJ",
+    "name": "Fiji",
+    "places": 16
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "places": 929
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "places": 15365
+  },
+  {
+    "code": "GF",
+    "name": "French Guiana",
+    "places": 23
+  },
+  {
+    "code": "PF",
+    "name": "French Polynesia",
+    "places": 45
+  },
+  {
+    "code": "TF",
+    "name": "French Southern Territories",
+    "places": 1
+  },
+  {
+    "code": "GA",
+    "name": "Gabon",
+    "places": 50
+  },
+  {
+    "code": "GM",
+    "name": "Gambia",
+    "places": 180
+  },
+  {
+    "code": "GE",
+    "name": "Georgia",
+    "places": 225
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "places": 12064
+  },
+  {
+    "code": "GH",
+    "name": "Ghana",
+    "places": 123
+  },
+  {
+    "code": "GI",
+    "name": "Gibraltar",
+    "places": 7
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "places": 1986
+  },
+  {
+    "code": "GL",
+    "name": "Greenland",
+    "places": 18
+  },
+  {
+    "code": "GD",
+    "name": "Grenada",
+    "places": 10
+  },
+  {
+    "code": "GP",
+    "name": "Guadeloupe",
+    "places": 25
+  },
+  {
+    "code": "GU",
+    "name": "Guam",
+    "places": 28
+  },
+  {
+    "code": "GT",
+    "name": "Guatemala",
+    "places": 340
+  },
+  {
+    "code": "GG",
+    "name": "Guernsey",
+    "places": 12
+  },
+  {
+    "code": "GN",
+    "name": "Guinea",
+    "places": 83
+  },
+  {
+    "code": "GW",
+    "name": "Guinea-Bissau",
+    "places": 52
+  },
+  {
+    "code": "GY",
+    "name": "Guyana",
+    "places": 23
+  },
+  {
+    "code": "HT",
+    "name": "Haiti",
+    "places": 114
+  },
+  {
+    "code": "HM",
+    "name": "Heard Island and McDonald Islands",
+    "places": 0
+  },
+  {
+    "code": "HN",
+    "name": "Honduras",
+    "places": 544
+  },
+  {
+    "code": "HK",
+    "name": "Hong Kong",
+    "places": 325
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "places": 1365
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "places": 50
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "places": 7335
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "places": 9316
+  },
+  {
+    "code": "IR",
+    "name": "Iran",
+    "places": 2948
+  },
+  {
+    "code": "IQ",
+    "name": "Iraq",
+    "places": 177
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "places": 566
+  },
+  {
+    "code": "IM",
+    "name": "Isle of Man",
+    "places": 21
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "places": 735
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "places": 11930
+  },
+  {
+    "code": "CI",
+    "name": "Ivory Coast",
+    "places": 5136
+  },
+  {
+    "code": "JM",
+    "name": "Jamaica",
+    "places": 104
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "places": 2190
+  },
+  {
+    "code": "JE",
+    "name": "Jersey",
+    "places": 6
+  },
+  {
+    "code": "JO",
+    "name": "Jordan",
+    "places": 148
+  },
+  {
+    "code": "KZ",
+    "name": "Kazakhstan",
+    "places": 354
+  },
+  {
+    "code": "KE",
+    "name": "Kenya",
+    "places": 336
+  },
+  {
+    "code": "KI",
+    "name": "Kiribati",
+    "places": 37
+  },
+  {
+    "code": "XK",
+    "name": "Kosovo",
+    "places": 77
+  },
+  {
+    "code": "KW",
+    "name": "Kuwait",
+    "places": 28
+  },
+  {
+    "code": "KG",
+    "name": "Kyrgyzstan",
+    "places": 113
+  },
+  {
+    "code": "LA",
+    "name": "Laos",
+    "places": 117
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "places": 147
+  },
+  {
+    "code": "LB",
+    "name": "Lebanon",
+    "places": 52
+  },
+  {
+    "code": "LS",
+    "name": "Lesotho",
+    "places": 48
+  },
+  {
+    "code": "LR",
+    "name": "Liberia",
+    "places": 27
+  },
+  {
+    "code": "LY",
+    "name": "Libya",
+    "places": 119
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "places": 14
+  },
+  {
+    "code": "LT",
+    "name": "Lithuania",
+    "places": 164
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "places": 235
+  },
+  {
+    "code": "MO",
+    "name": "Macao",
+    "places": 8
+  },
+  {
+    "code": "MG",
+    "name": "Madagascar",
+    "places": 152
+  },
+  {
+    "code": "MW",
+    "name": "Malawi",
+    "places": 39
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "places": 742
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "places": 34
+  },
+  {
+    "code": "ML",
+    "name": "Mali",
+    "places": 94
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "places": 71
+  },
+  {
+    "code": "MH",
+    "name": "Marshall Islands",
+    "places": 26
+  },
+  {
+    "code": "MQ",
+    "name": "Martinique",
+    "places": 23
+  },
+  {
+    "code": "MR",
+    "name": "Mauritania",
+    "places": 88
+  },
+  {
+    "code": "MU",
+    "name": "Mauritius",
+    "places": 116
+  },
+  {
+    "code": "YT",
+    "name": "Mayotte",
+    "places": 66
+  },
+  {
+    "code": "MX",
+    "name": "Mexico",
+    "places": 16879
+  },
+  {
+    "code": "FM",
+    "name": "Micronesia",
+    "places": 62
+  },
+  {
+    "code": "MD",
+    "name": "Moldova",
+    "places": 280
+  },
+  {
+    "code": "MC",
+    "name": "Monaco",
+    "places": 12
+  },
+  {
+    "code": "MN",
+    "name": "Mongolia",
+    "places": 332
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "places": 66
+  },
+  {
+    "code": "MS",
+    "name": "Montserrat",
+    "places": 4
+  },
+  {
+    "code": "MA",
+    "name": "Morocco",
+    "places": 480
+  },
+  {
+    "code": "MZ",
+    "name": "Mozambique",
+    "places": 94
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar",
+    "places": 579
+  },
+  {
+    "code": "NA",
+    "name": "Namibia",
+    "places": 93
+  },
+  {
+    "code": "NR",
+    "name": "Nauru",
+    "places": 15
+  },
+  {
+    "code": "NP",
+    "name": "Nepal",
+    "places": 84
+  },
+  {
+    "code": "AN",
+    "name": "Netherlands Antilles",
+    "places": 0
+  },
+  {
+    "code": "NC",
+    "name": "New Caledonia",
+    "places": 63
+  },
+  {
+    "code": "NZ",
+    "name": "New Zealand",
+    "places": 732
+  },
+  {
+    "code": "NI",
+    "name": "Nicaragua",
+    "places": 170
+  },
+  {
+    "code": "NE",
+    "name": "Niger",
+    "places": 74
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "places": 930
+  },
+  {
+    "code": "NU",
+    "name": "Niue",
+    "places": 1
+  },
+  {
+    "code": "NF",
+    "name": "Norfolk Island",
+    "places": 1
+  },
+  {
+    "code": "KP",
+    "name": "North Korea",
+    "places": 127
+  },
+  {
+    "code": "MK",
+    "name": "North Macedonia",
+    "places": 304
+  },
+  {
+    "code": "MP",
+    "name": "Northern Mariana Islands",
+    "places": 10
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "places": 634
+  },
+  {
+    "code": "OM",
+    "name": "Oman",
+    "places": 48
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "places": 599
+  },
+  {
+    "code": "PW",
+    "name": "Palau",
+    "places": 29
+  },
+  {
+    "code": "PS",
+    "name": "Palestinian Territory",
+    "places": 448
+  },
+  {
+    "code": "PA",
+    "name": "Panama",
+    "places": 801
+  },
+  {
+    "code": "PG",
+    "name": "Papua New Guinea",
+    "places": 59
+  },
+  {
+    "code": "PY",
+    "name": "Paraguay",
+    "places": 173
+  },
+  {
+    "code": "PE",
+    "name": "Peru",
+    "places": 2296
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "places": 4592
+  },
+  {
+    "code": "PN",
+    "name": "Pitcairn",
+    "places": 1
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "places": 3870
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "places": 1079
+  },
+  {
+    "code": "PR",
+    "name": "Puerto Rico",
+    "places": 227
+  },
+  {
+    "code": "QA",
+    "name": "Qatar",
+    "places": 43
+  },
+  {
+    "code": "CG",
+    "name": "Republic of the Congo",
+    "places": 60
+  },
+  {
+    "code": "RE",
+    "name": "Reunion",
+    "places": 28
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "places": 7150
+  },
+  {
+    "code": "RU",
+    "name": "Russia",
+    "places": 5329
+  },
+  {
+    "code": "RW",
+    "name": "Rwanda",
+    "places": 51
+  },
+  {
+    "code": "BL",
+    "name": "Saint Barthelemy",
+    "places": 1
+  },
+  {
+    "code": "SH",
+    "name": "Saint Helena",
+    "places": 6
+  },
+  {
+    "code": "KN",
+    "name": "Saint Kitts and Nevis",
+    "places": 18
+  },
+  {
+    "code": "LC",
+    "name": "Saint Lucia",
+    "places": 38
+  },
+  {
+    "code": "MF",
+    "name": "Saint Martin",
+    "places": 9
+  },
+  {
+    "code": "PM",
+    "name": "Saint Pierre and Miquelon",
+    "places": 2
+  },
+  {
+    "code": "VC",
+    "name": "Saint Vincent and the Grenadines",
+    "places": 25
+  },
+  {
+    "code": "WS",
+    "name": "Samoa",
+    "places": 74
+  },
+  {
+    "code": "SM",
+    "name": "San Marino",
+    "places": 15
+  },
+  {
+    "code": "ST",
+    "name": "Sao Tome and Principe",
+    "places": 51
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia",
+    "places": 166
+  },
+  {
+    "code": "SN",
+    "name": "Senegal",
+    "places": 157
+  },
+  {
+    "code": "RS",
+    "name": "Serbia",
+    "places": 492
+  },
+  {
+    "code": "CS",
+    "name": "Serbia and Montenegro",
+    "places": 0
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles",
+    "places": 26
+  },
+  {
+    "code": "SL",
+    "name": "Sierra Leone",
+    "places": 88
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "places": 121
+  },
+  {
+    "code": "SX",
+    "name": "Sint Maarten",
+    "places": 7
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "places": 889
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "places": 602
+  },
+  {
+    "code": "SB",
+    "name": "Solomon Islands",
+    "places": 23
+  },
+  {
+    "code": "SO",
+    "name": "Somalia",
+    "places": 76
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa",
+    "places": 996
+  },
+  {
+    "code": "GS",
+    "name": "South Georgia and the South Sandwich Islands",
+    "places": 1
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "places": 312
+  },
+  {
+    "code": "SS",
+    "name": "South Sudan",
+    "places": 23
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "places": 7434
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "places": 89
+  },
+  {
+    "code": "SD",
+    "name": "Sudan",
+    "places": 112
+  },
+  {
+    "code": "SR",
+    "name": "Suriname",
+    "places": 35
+  },
+  {
+    "code": "SJ",
+    "name": "Svalbard and Jan Mayen",
+    "places": 2
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "places": 1328
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "places": 1901
+  },
+  {
+    "code": "SY",
+    "name": "Syria",
+    "places": 314
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "places": 89
+  },
+  {
+    "code": "TJ",
+    "name": "Tajikistan",
+    "places": 103
+  },
+  {
+    "code": "TZ",
+    "name": "Tanzania",
+    "places": 324
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "places": 1085
+  },
+  {
+    "code": "NL",
+    "name": "The Netherlands",
+    "places": 2098
+  },
+  {
+    "code": "TL",
+    "name": "Timor Leste",
+    "places": 32
+  },
+  {
+    "code": "TG",
+    "name": "Togo",
+    "places": 35
+  },
+  {
+    "code": "TK",
+    "name": "Tokelau",
+    "places": 3
+  },
+  {
+    "code": "TO",
+    "name": "Tonga",
+    "places": 47
+  },
+  {
+    "code": "TT",
+    "name": "Trinidad and Tobago",
+    "places": 27
+  },
+  {
+    "code": "TN",
+    "name": "Tunisia",
+    "places": 293
+  },
+  {
+    "code": "TR",
+    "name": "Turkey",
+    "places": 4373
+  },
+  {
+    "code": "TM",
+    "name": "Turkmenistan",
+    "places": 182
+  },
+  {
+    "code": "TC",
+    "name": "Turks and Caicos Islands",
+    "places": 11
+  },
+  {
+    "code": "TV",
+    "name": "Tuvalu",
+    "places": 12
+  },
+  {
+    "code": "VI",
+    "name": "U.S. Virgin Islands",
+    "places": 8
+  },
+  {
+    "code": "UG",
+    "name": "Uganda",
+    "places": 212
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "places": 5616
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "places": 107
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "places": 5933
+  },
+  {
+    "code": "US",
+    "name": "United States",
+    "places": 21795
+  },
+  {
+    "code": "UM",
+    "name": "United States Minor Outlying Islands",
+    "places": 0
+  },
+  {
+    "code": "UY",
+    "name": "Uruguay",
+    "places": 155
+  },
+  {
+    "code": "UZ",
+    "name": "Uzbekistan",
+    "places": 221
+  },
+  {
+    "code": "VU",
+    "name": "Vanuatu",
+    "places": 13
+  },
+  {
+    "code": "VA",
+    "name": "Vatican",
+    "places": 1
+  },
+  {
+    "code": "VE",
+    "name": "Venezuela",
+    "places": 414
+  },
+  {
+    "code": "VN",
+    "name": "Vietnam",
+    "places": 922
+  },
+  {
+    "code": "WF",
+    "name": "Wallis and Futuna",
+    "places": 8
+  },
+  {
+    "code": "EH",
+    "name": "Western Sahara",
+    "places": 28
+  },
+  {
+    "code": "YE",
+    "name": "Yemen",
+    "places": 317
+  },
+  {
+    "code": "ZM",
+    "name": "Zambia",
+    "places": 98
+  },
+  {
+    "code": "ZW",
+    "name": "Zimbabwe",
+    "places": 69
+  }
+]

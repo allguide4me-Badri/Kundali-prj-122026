@@ -19,6 +19,11 @@ from app.main import app
     (9, 3, [7, 8, 9, 10, 11, 12, 1, 2, 3]),
     (10, 1, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
     (10, 2, [10, 11, 12, 1, 2, 3, 4, 5, 6, 7]),
+    (11, 1, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+    (11, 2, [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
+    (11, 8, [6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4]),
+    (12, 1, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
+    (12, 8, [8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7]),
 ])
 def test_reference_sequences(division, sign, expected):
     for part, target in enumerate(expected):
@@ -28,7 +33,7 @@ def test_reference_sequences(division, sign, expected):
             assert int(actual / 30) + 1 == target
             assert actual % 30 == pytest.approx(degree, abs=1e-10)
 
-@pytest.mark.parametrize("division", range(1, 11))
+@pytest.mark.parametrize("division", range(1, 13))
 def test_normalization_and_full_zodiac_boundaries(division):
     for sign in range(12):
         for part in range(division):
@@ -41,7 +46,7 @@ def test_normalization_and_full_zodiac_boundaries(division):
     assert divisional_longitude(360, division) == divisional_longitude(0, division)
     assert divisional_longitude(-10, division) == divisional_longitude(350, division)
 
-@pytest.mark.parametrize("division", [0, 11, 1.5, True])
+@pytest.mark.parametrize("division", [0, 13, 1.5, True])
 def test_rejects_unsupported_divisions(division):
     with pytest.raises(ValueError):
         divisional_longitude(10, division)
@@ -59,7 +64,7 @@ def test_api_all_charts_and_independent_houses(ayanamsa, nodes):
         "latitude": 28.6139, "longitude": 77.209, "ayanamsa": ayanamsa, "nodes": nodes})
     assert response.status_code == 200
     data = response.json()
-    assert [c["division"] for c in data["charts"]] == list(range(1, 11))
+    assert [c["division"] for c in data["charts"]] == list(range(1, 13))
     for chart in data["charts"]:
         assert len(chart["planets"]) == 9
         asc_sign = int(chart["ascendant_longitude"] / 30)
@@ -86,8 +91,17 @@ def test_published_minor_varga_examples(sign, degree, expected):
     for division, target in zip((5, 6, 8), expected):
         assert int(divisional_longitude((sign - 1) * 30 + degree, division) / 30) + 1 == target
 
-@pytest.mark.parametrize("division", range(1, 11))
+@pytest.mark.parametrize("division", range(1, 13))
 def test_exact_edges_at_aries(division):
     for part in range(division):
         lon = part * 30 / division
         assert divisional_longitude(lon, division) % 30 == pytest.approx(0, abs=1e-12)
+
+
+# P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach,
+# sections 6.2.11 and 6.2.12 (Gemini 11 degrees; Scorpio 19 degrees).
+@pytest.mark.parametrize("division,longitude,target", [
+    (11, 71, 3), (11, 229, 12), (12, 71, 7), (12, 229, 3),
+])
+def test_published_d11_d12_examples(division, longitude, target):
+    assert int(divisional_longitude(longitude, division) / 30) + 1 == target

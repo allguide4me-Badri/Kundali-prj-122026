@@ -1,0 +1,12 @@
+{
+  "provider": "GeoNames",
+  "source": "https://download.geonames.org/export/dump/",
+  "dataset": "cities500",
+  "built_at": "2026-12-31T03:29:37.295667+00:00",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "places": 238212,
+  "countries_with_places": 246,
+  "skipped_invalid_records": 0,
+  "coverage": "Cities/towns above 500 population and selected administrative seats. City-center points, not street or hospital coordinates."
+}

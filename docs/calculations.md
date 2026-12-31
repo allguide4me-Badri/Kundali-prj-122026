@@ -15,9 +15,9 @@ Tests cover all nine bodies, both node modes, opposite nodes, retrograde Mercury
 Double precision output does not imply equivalent physical accuracy. Before production or further claims of verification, compare a grid of all grahas/dates with independently obtained JPL/Horizons or almanac fixtures under matched reference frame, time scale, aberration and nutation conventions; record tolerances per body and date range. That comprehensive independent reference validation is still pending. Later dasha and transit-event algorithms require their own tests and precision contracts.
 
 
-## D1 through D10 divisional charts
+## D1 through D12 divisional charts
 
-The positions endpoint now adds `charts`, an ordered array of ten charts, without changing natal `planets`. Every chart includes its division, name, method, mapped ascendant, and nine mapped placements. Whole-sign houses are counted from that chart's own ascendant. The dashboard selector updates both chart layouts and the placement table; summary cards remain natal. Motion, speed and nakshatra/pada shown alongside a varga are explicitly natal data. Divisional degrees describe a mapping, not another astronomical sky position.
+The positions endpoint now adds `charts`, an ordered array of twelve charts, without changing natal `planets`. Every chart includes its division, name, method, mapped ascendant, and nine mapped placements. Whole-sign houses are counted from that chart's own ascendant. The dashboard selector updates both chart layouts and the placement table; summary cards remain natal. Motion, speed and nakshatra/pada shown alongside a varga are explicitly natal data. Divisional degrees describe a mapping, not another astronomical sky position.
 
 Every sign is split into N equal, start-inclusive/end-exclusive parts. The remainder within a part is scaled to 0?30 degrees in the target sign. Apply the same mapping independently to the ascendant and all bodies, including both nodes; never force Ketu opposite Rahu after mapping.
 
@@ -33,8 +33,12 @@ Every sign is split into N equal, start-inclusive/end-exclusive parts. The remai
 | D8 Ashtamsa | Count forward from Aries for movable signs, Sagittarius for fixed, Leo for dual |
 | D9 Navamsa | Count forward from original sign for movable signs, ninth for fixed, fifth for dual |
 | D10 Dasamsa | Count forward from original sign for odd signs, ninth for even signs |
+| D11 Rudramsa (Ekadasamsa) | Mirror the original sign about Aries (Aries, Pisces, Aquarius, ...), then count parts forward |
+| D12 Dwadasamsa | Count twelve equal 2.5-degree parts forward from the original sign |
 
-Odd/even refers to one-based zodiac signs (Aries=1). D5/D6/D8 are supplementary vargas outside the classical sixteen; different schools use alternatives. The API `method` field and dashboard state the selected convention. D2 uses the classical two-sign Sun/Moon method, not a twelve-sign Hora variant. Sign dignity is the same limited sign-level classifier described above, not a strength or interpretation score. Precise birth time is especially important for varga ascendants near subdivision boundaries.
+Odd/even refers to one-based zodiac signs (Aries=1). D5/D6/D8/D11 are supplementary vargas outside the classical sixteen; different schools use alternatives. The API `method` field and dashboard state the selected convention. D2 uses the classical two-sign Sun/Moon method, not a twelve-sign Hora variant. Sign dignity is the same limited sign-level classifier described above, not a strength or interpretation score. Precise birth time is especially important for varga ascendants near subdivision boundaries.
+
+D11 follows the forward-count Rudramsa convention in P.V.R. Narasimha Rao, *Vedic Astrology: An Integrated Approach*, section 6.2.11; D12 follows section 6.2.12. Other D11 conventions can produce different results. Published Gemini 11-degree and Scorpio 19-degree examples are regression fixtures. [Reference text](https://studylib.net/doc/27576134/basic-vedic-astrology-pvr-narsimha-rao).
 
 Rule references: [common varga conventions](https://www.panchang.now/guides/divisional-charts-in-kundli), [supplementary varga rules](https://developers.astrologics.in/reference/kundli/kundli-minor-vargas), [Panchamsa convention](https://kundli.studio/panchamsa), [Ashtamsa convention](https://montheme.fr/en/vedic-astrology/d8-ashtamsha). Regression fixtures check explicit sign sequences, every subdivision boundary across the zodiac, normalization, D1 compatibility and chart-specific houses under every supported ayanamsa/node combination. These are rule tests, not independent birth-chart certification.
 
@@ -85,3 +89,16 @@ Tests exercise every Manglik house, both arc directions and node boundaries, all
 ## Language is presentation only
 
 The English/Hindi switch does not change sidereal coordinates, Dasha boundaries, transit dates, dosha rules or input values. Hindi names, text, numerals and formatted dates are derived from the same response. Calculations continue to use stable English enum identifiers and ISO timestamps; localized text is not sent back as a numerical or rule input. Personal names, edited location labels and technical identifiers remain as supplied. Report dates use the selected application locale in the calculated birth timezone.
+
+
+## Birthplace lookup and coordinate integrity
+
+The application separates country selection from place search. A local GeoNames `cities500` snapshot supplies country-filtered city/town matches with district/region labels, latitude, longitude and an IANA timezone. Alternate names support search; normalization folds Latin accents but preserves Devanagari vowel signs. Exact aliases rank ahead of prefixes/substrings, and population breaks ties. Results are never silently selected; the user must choose a row, including by keyboard. Same-named places in different countries are kept separate. Queries require 2-80 characters, country codes are validated against the bundled catalog, and the public result limit is 20 (the web proxy requests 10).
+
+The UI changes all three calculation fields together from a chosen record. Country changes and edits to an automatic place clear coordinates/timezone and cancel pending searches. Late results from a former query/country are ignored. Automatic coordinates/timezone are read-only; manual mode explicitly allows overrides and is labelled unverified. Returning to search clears manual values until a place is chosen. New location values only affect charts after Generate is clicked; a notice identifies a pending change. Existing generated reports remain tied to their last confirmed calculation payload.
+
+GeoNames coordinates are WGS84 representative settlement points, with no street/hospital precision guarantee. Coverage includes settlements above 500 population and selected administrative seats; it is not a full address or every-village database. The dataset has no fixed UTC offsets in the workflow: the returned IANA identifier is passed unchanged to the historical/DST resolver for the birth date. The default New Delhi example is generated from the same GeoNames record as search (ID 1261481), and a regression fixture verifies its coordinates/timezone remain synchronized.
+
+Search uses packaged country gzip files with a three-country LRU cache; only public location data are cached. No birth time, personal name or chart data are sent to an external geocoder. Hindi/English country labels use browser locale display names after mount; initial server/client markup uses identical source labels to avoid ICU-related hydration differences. Devanagari alternate place names are displayed when present; unlabeled alternate-name scripts are not asserted to be official Hindi translations, and other proper location names retain source spelling. All controls/status/error messages are localized.
+
+Source and attribution: https://download.geonames.org/export/dump/readme.txt and https://www.geonames.org/export/. The licensed snapshot, reduced fields, per-country grouping and cached build inputs are documented alongside the data. No completeness or survey-level accuracy is claimed.

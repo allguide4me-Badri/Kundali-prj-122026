@@ -62,3 +62,9 @@ export interface InsightsReport {
   remedies: {planet: string; practice: string}[];
   sources: {title: string; url: string}[]; interpretation_note: string; remedy_note: string;
 }
+
+export interface PlaceCountry { code: string; name: string; places: number; }
+export interface GeoPlace {
+  id: number; name: string; name_hi: string | null; latitude: number; longitude: number;
+  timezone: string; region: string; district: string; country_code: string; country: string;
+}

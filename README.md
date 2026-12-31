@@ -53,7 +53,7 @@ $body = @{
 Invoke-RestMethod http://localhost:8000/api/v1/planets/positions -Method Post -ContentType 'application/json' -Body $body
 ```
 
-Implemented endpoints: `GET /api/v1/health` and `POST /api/v1/planets/positions`. Coordinates are supplied explicitly; automatic geocoding is a later phase. Errors use `{ "error": { "code": "...", "message": "..." } }` with HTTP 422 for invalid input and 503 for unavailable calculation backends.
+Implemented endpoints: `GET /api/v1/health` and `POST /api/v1/planets/positions`. The country/place picker fills coordinates and the IANA time zone from the bundled GeoNames snapshot; explicit manual entry remains available. Place-search endpoints are `GET /api/v1/places/countries` and `GET /api/v1/places/search?country=IN&q=New%20Delhi`. Errors use `{ "error": { "code": "...", "message": "..." } }` with HTTP 422 for invalid input and 503 for unavailable calculation backends.
 
 ## Calculation contract
 
@@ -69,9 +69,9 @@ PyJHora 5.0 declares AGPL-3.0-or-later and Python >=3.8 (https://github.com/natu
 
 Astronomical coordinates are numerical calculations; astrological dignities and interpretations are traditional conventions, not scientifically established predictions.
 
-## Divisional charts D1-D10
+## Divisional charts D1-D12
 
-The dashboard chart selector supports Rashi, Hora, Drekkana, Chaturthamsa, Panchamsa, Shashthamsa, Saptamsa, Ashtamsa, Navamsa and Dasamsa in both North and South Indian layouts. The chart and placement table use the selected division, including its own ascendant and whole-sign houses. Summary cards, motion and nakshatra remain explicitly natal. The positions API adds a `charts` array for all ten divisions. See [the documented calculation conventions](docs/calculations.md#d1-through-d10-divisional-charts), including the selected D5/D6/D8 variants and sensitivity to precise birth time.
+The dashboard chart selector supports Rashi, Hora, Drekkana, Chaturthamsa, Panchamsa, Shashthamsa, Saptamsa, Ashtamsa, Navamsa, Dasamsa, Rudramsa and Dwadasamsa in both North and South Indian layouts. The chart and placement table use the selected division, including its own ascendant and whole-sign houses. Summary cards, motion and nakshatra remain explicitly natal. The positions API adds a `charts` array for all twelve divisions. See [the documented calculation conventions](docs/calculations.md#d1-through-d12-divisional-charts), including the selected D5/D6/D8 variants and sensitivity to precise birth time.
 
 ## Dasha details
 
@@ -84,3 +84,10 @@ After generating a birth chart, open **Personal insights**, select a reference d
 ## Hindi and English
 
 The language control applies to navigation, forms, chart labels, all nine planets and 27 nakshatras, Dasha periods, calculated planet details and personal insights. Hindi includes localized report narratives, optional practices, dates, numerals, validation messages, source labels and copied summaries. The preference is remembered in this browser. Switching languages keeps the existing chart and generated report; it does not rerun calculations. Names and locations entered by the user, input values, technical identifiers and external URLs are preserved. Browser-owned date-picker controls follow the browser/platform language; application labels and displayed report dates use the chosen language. Print uses the selected application language.
+
+
+## Country and birthplace selection
+
+Choose a country/territory, type a city or town, then select the correct result and region. Latitude, longitude and IANA time zone update together. Editing the place or changing country clears previous automatic values; the chart cannot be generated until a result is selected or manual coordinates are complete. Automatic coordinates are read-only until **Enter coordinates manually** is selected. Coordinates are representative city/town points, not verified street/hospital locations.
+
+The bundled [GeoNames](https://www.geonames.org/) `cities500` snapshot contains more than 238,000 populated places and selected administrative seats, with alternate names for searching. Small unlisted villages may need manual coordinates. Data are provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with source/changes/limits in `backend/app/data/places/LICENSE.txt` and `metadata.json`. No external geocoding API is called during searches. Refresh the data explicitly with `.venv/Scripts/python -u scripts/build_places.py`; downloads are cached under `.local-logs/geonames-source`, and the builder updates backend country files and frontend default/country catalogs together.

@@ -1,4 +1,5 @@
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, Query, Request
+from app.application.places import countries, metadata, search_places
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from app.api.schemas import InsightsRequest, PositionRequest
@@ -42,3 +43,14 @@ def positions(request: PositionRequest, service: PositionService = Depends(get_p
 @app.post("/api/v1/charts/insights")
 def insights(request: InsightsRequest):
     return InsightsService().execute(request)
+
+
+@app.get("/api/v1/places/countries")
+def place_countries():
+    return {"countries": countries(), "source": metadata()}
+
+
+@app.get("/api/v1/places/search")
+def place_search(country: str = Query(min_length=2, max_length=2, pattern="^[A-Za-z]{2}$"),
+                 q: str = Query(min_length=2, max_length=80), limit: int = Query(default=10, ge=1, le=20)):
+    return {"results": search_places(country, q, limit), "source": {"provider": "GeoNames", "license": "CC BY 4.0"}}
