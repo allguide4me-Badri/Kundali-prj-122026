@@ -102,3 +102,15 @@ GeoNames coordinates are WGS84 representative settlement points, with no street/
 Search uses packaged country gzip files with a three-country LRU cache; only public location data are cached. No birth time, personal name or chart data are sent to an external geocoder. Hindi/English country labels use browser locale display names after mount; initial server/client markup uses identical source labels to avoid ICU-related hydration differences. Devanagari alternate place names are displayed when present; unlabeled alternate-name scripts are not asserted to be official Hindi translations, and other proper location names retain source spelling. All controls/status/error messages are localized.
 
 Source and attribution: https://download.geonames.org/export/dump/readme.txt and https://www.geonames.org/export/. The licensed snapshot, reduced fields, per-country grouping and cached build inputs are documented alongside the data. No completeness or survey-level accuracy is claimed.
+
+## Clear dosha results
+
+The personal-insights report starts with a two-check dosha overview. It separates an ascendant Manglik house match from Moon/Venus-only comparisons and separates strict Kala Sarpa enclosure from uncertain node-boundary cases. Cancellation rules and other doshas remain unassessed. Optional faith-based practices are shown only for matched conditions or explicitly labelled secondary Manglik comparisons; an uncertain Kala Sarpa boundary does not receive a dosha-specific remedy. These practices are not proven cures or guaranteed outcomes.
+
+## Yoga evidence and traditional effects
+
+The report exposes seven D1 positional checks in `patterns.yogas`: Moon-Jupiter kendra (basic Gaja Kesari), same-sign Sun-Mercury (Budha Aditya), and the five Mahapurusha conditions. Ruchaka uses Mars in Aries/Scorpio/Capricorn; Bhadra uses Mercury in Gemini/Virgo; Hamsa uses Jupiter in Cancer/Sagittarius/Pisces; Malavya uses Venus in Taurus/Libra/Pisces; Shasha uses Saturn in Libra/Capricorn/Aquarius. Each Mahapurusha condition also requires whole-sign house 1, 4, 7 or 10 from the natal ascendant. Moon is not substituted for lagna. See the linked rule source in each card (P.V.R. Narasimha Rao, chapters 11.2 and 11.4).
+
+Results include pass/fail conditions, actual sign/degree/house evidence, and a potential-benefit description only when the positional rule matches. This is not full yoga certification: combustion, aspects, cancellation, quantitative strength, functional lordship and Dasha activation remain unassessed. Unmatched checks remain inspectable; other yogas are not ruled out. The older `supportive_pattern` remains for API compatibility.
+
+Dosha cards explain Mars house comparisons or exact Rahu-relative planetary arcs before describing conditional traditional challenges. They do not predict marriage failure, harm, disease or a specific loss. Unmatched or uncertain Kala Sarpa cases receive no challenge attribution or pattern-specific remedy. These are traditional interpretations, not established causal effects.

@@ -335,3 +335,14 @@ input[readonly] { background: #f0f4ea; color: #31513a; border-color: #c5d3bd; cu
 @media print { .place-results, .location-mode-button { display: none; } }
 
 .place-results strong, .place-results span, .place-results small { overflow-wrap: anywhere; }
+.dosha-result-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 20px 0; }
+.dosha-overview .pattern-card h5 { font-size: 1rem; margin: 20px 0 8px; }
+.dosha-overview [data-result="matched"] .pattern-status, .dosha-overview [data-result="secondary"] .pattern-status { background: #fff1d6; border-color: #b68536; color: #644308; }
+.dosha-overview [data-result="review"] .pattern-status { background: #eef1f6; border-color: #7b8799; color: #334155; }
+.dosha-overview a { color: #34502e; text-decoration: underline; text-underline-offset: 3px; }
+@media(max-width:700px) { .dosha-result-grid { grid-template-columns: 1fr; } }
+.yoga-overview h5 { font-size: 1rem; margin: 20px 0 8px; }
+.yoga-overview .placement-facts > div { grid-template-columns: 1fr; }
+.yoga-overview .placement-facts dd { text-align: left; }
+.yoga-overview a { color: #34502e; text-decoration: underline; }
+.yoga-overview summary { cursor: pointer; font-weight: 700; margin: 20px 0; }

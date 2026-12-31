@@ -1,0 +1,221 @@
+[
+  {
+    "id": "gaja_kesari",
+    "name": "Gaja Kesari (basic Moon-Jupiter condition)",
+    "matched": true,
+    "conditions": [
+      {
+        "label": "Jupiter is in house 1, 4, 7 or 10 from the Moon",
+        "matched": true
+      }
+    ],
+    "placements": [
+      {
+        "planet": "Moon",
+        "sign": "Aries",
+        "degrees": 0,
+        "house": 1
+      },
+      {
+        "planet": "Jupiter",
+        "sign": "Cancer",
+        "degrees": 0,
+        "house": 4
+      }
+    ],
+    "jupiter_house_from_moon": 4,
+    "benefit": "Traditionally associated with learning, perspective and thoughtful guidance.",
+    "limitation": "Positional conditions only. Combustion, aspects, cancellations, full strength and Dasha activation are not assessed. Benefits are traditional associations, not promised outcomes.",
+    "source": "https://studylib.net/doc/27576134/basic-vedic-astrology-pvr-narsimha-rao",
+    "qualifying_signs": []
+  },
+  {
+    "id": "budha_aditya",
+    "name": "Budha Aditya (same-sign condition)",
+    "matched": true,
+    "conditions": [
+      {
+        "label": "Sun and Mercury occupy the same sign",
+        "matched": true
+      }
+    ],
+    "placements": [
+      {
+        "planet": "Sun",
+        "sign": "Gemini",
+        "degrees": 0,
+        "house": 3
+      },
+      {
+        "planet": "Mercury",
+        "sign": "Gemini",
+        "degrees": 0,
+        "house": 3
+      }
+    ],
+    "jupiter_house_from_moon": null,
+    "benefit": "Traditionally associated with clear expression, analytical learning and practical skill.",
+    "limitation": "Positional conditions only. Combustion, aspects, cancellations, full strength and Dasha activation are not assessed. Benefits are traditional associations, not promised outcomes.",
+    "source": "https://studylib.net/doc/27576134/basic-vedic-astrology-pvr-narsimha-rao",
+    "qualifying_signs": []
+  },
+  {
+    "id": "ruchaka",
+    "name": "Ruchaka",
+    "matched": true,
+    "conditions": [
+      {
+        "label": "Planet occupies an own or exaltation sign",
+        "matched": true
+      },
+      {
+        "label": "Planet is in house 1, 4, 7 or 10 from the ascendant",
+        "matched": true
+      }
+    ],
+    "placements": [
+      {
+        "planet": "Mars",
+        "sign": "Aries",
+        "degrees": 0,
+        "house": 1
+      }
+    ],
+    "jupiter_house_from_moon": null,
+    "benefit": "Traditionally associated with courage, initiative and disciplined leadership.",
+    "limitation": "Positional conditions only. Combustion, aspects, cancellations, full strength and Dasha activation are not assessed. Benefits are traditional associations, not promised outcomes.",
+    "source": "https://studylib.net/doc/27576134/basic-vedic-astrology-pvr-narsimha-rao",
+    "qualifying_signs": [
+      "Aries",
+      "Scorpio",
+      "Capricorn"
+    ]
+  },
+  {
+    "id": "bhadra",
+    "name": "Bhadra",
+    "matched": true,
+    "conditions": [
+      {
+        "label": "Planet occupies an own or exaltation sign",
+        "matched": true
+      },
+      {
+        "label": "Planet is in house 1, 4, 7 or 10 from the ascendant",
+        "matched": true
+      }
+    ],
+    "placements": [
+      {
+        "planet": "Mercury",
+        "sign": "Virgo",
+        "degrees": 0,
+        "house": 1
+      }
+    ],
+    "jupiter_house_from_moon": null,
+    "benefit": "Traditionally associated with reasoning, communication and organisation.",
+    "limitation": "Positional conditions only. Combustion, aspects, cancellations, full strength and Dasha activation are not assessed. Benefits are traditional associations, not promised outcomes.",
+    "source": "https://studylib.net/doc/27576134/basic-vedic-astrology-pvr-narsimha-rao",
+    "qualifying_signs": [
+      "Gemini",
+      "Virgo"
+    ]
+  },
+  {
+    "id": "hamsa",
+    "name": "Hamsa",
+    "matched": true,
+    "conditions": [
+      {
+        "label": "Planet occupies an own or exaltation sign",
+        "matched": true
+      },
+      {
+        "label": "Planet is in house 1, 4, 7 or 10 from the ascendant",
+        "matched": true
+      }
+    ],
+    "placements": [
+      {
+        "planet": "Jupiter",
+        "sign": "Cancer",
+        "degrees": 0,
+        "house": 4
+      }
+    ],
+    "jupiter_house_from_moon": null,
+    "benefit": "Traditionally associated with learning, ethical reflection and mentoring.",
+    "limitation": "Positional conditions only. Combustion, aspects, cancellations, full strength and Dasha activation are not assessed. Benefits are traditional associations, not promised outcomes.",
+    "source": "https://studylib.net/doc/27576134/basic-vedic-astrology-pvr-narsimha-rao",
+    "qualifying_signs": [
+      "Cancer",
+      "Sagittarius",
+      "Pisces"
+    ]
+  },
+  {
+    "id": "malavya",
+    "name": "Malavya",
+    "matched": true,
+    "conditions": [
+      {
+        "label": "Planet occupies an own or exaltation sign",
+        "matched": true
+      },
+      {
+        "label": "Planet is in house 1, 4, 7 or 10 from the ascendant",
+        "matched": true
+      }
+    ],
+    "placements": [
+      {
+        "planet": "Venus",
+        "sign": "Pisces",
+        "degrees": 0,
+        "house": 1
+      }
+    ],
+    "jupiter_house_from_moon": null,
+    "benefit": "Traditionally associated with creativity, cooperation and appreciation of beauty.",
+    "limitation": "Positional conditions only. Combustion, aspects, cancellations, full strength and Dasha activation are not assessed. Benefits are traditional associations, not promised outcomes.",
+    "source": "https://studylib.net/doc/27576134/basic-vedic-astrology-pvr-narsimha-rao",
+    "qualifying_signs": [
+      "Taurus",
+      "Libra",
+      "Pisces"
+    ]
+  },
+  {
+    "id": "shasha",
+    "name": "Shasha",
+    "matched": true,
+    "conditions": [
+      {
+        "label": "Planet occupies an own or exaltation sign",
+        "matched": true
+      },
+      {
+        "label": "Planet is in house 1, 4, 7 or 10 from the ascendant",
+        "matched": true
+      }
+    ],
+    "placements": [
+      {
+        "planet": "Saturn",
+        "sign": "Capricorn",
+        "degrees": 0,
+        "house": 10
+      }
+    ],
+    "jupiter_house_from_moon": null,
+    "benefit": "Traditionally associated with patience, responsibility and sustained organisation.",
+    "limitation": "Positional conditions only. Combustion, aspects, cancellations, full strength and Dasha activation are not assessed. Benefits are traditional associations, not promised outcomes.",
+    "source": "https://studylib.net/doc/27576134/basic-vedic-astrology-pvr-narsimha-rao",
+    "qualifying_signs": [
+      "Libra",
+      "Capricorn",
+      "Aquarius"
+    ]
+  }
+]

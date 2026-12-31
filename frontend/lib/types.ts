@@ -52,6 +52,7 @@ export interface InsightsReport {
     next_active_window: SaturnWindow | null; cycles: SaturnCycle[]; method: string;
     boundary_tolerance_seconds: number; search_start: string; search_end: string};
   patterns: {
+    yogas?: YogaCheck[];
     manglik: {name: string; status: string; matched_houses: number[]; anchors: {reference: string; mars_house: number; matched: boolean}[]; rule: string; limitation: string; practice: string};
     kala_sarpa: {name: string; status: string; evidence: {planet: string; degrees_from_rahu: number; arc: string}[]; rule: string; limitation: string; practice: string};
     supportive_pattern: {name: string; status: string; evidence: string; limitation: string; focus: string};
@@ -61,6 +62,15 @@ export interface InsightsReport {
   events: {at: string; kind: string; title: string}[];
   remedies: {planet: string; practice: string}[];
   sources: {title: string; url: string}[]; interpretation_note: string; remedy_note: string;
+}
+
+export interface YogaCheck {
+  id: string; name: string; matched: boolean;
+  conditions: {label: string; matched: boolean}[];
+  placements: {planet: string; sign: string; degrees: number; house: number}[];
+  jupiter_house_from_moon: number | null;
+  qualifying_signs?: string[];
+  benefit: string | null; limitation: string; source: string;
 }
 
 export interface PlaceCountry { code: string; name: string; places: number; }

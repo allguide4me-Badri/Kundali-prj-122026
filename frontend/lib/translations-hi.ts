@@ -50,3 +50,57 @@ Object.assign(HI, {"Country list could not refresh. The bundled list is availabl
 Object.assign(HI, {"Delhi":"दिल्ली", "New Delhi":"नई दिल्ली", "Maharashtra":"महाराष्ट्र", "Uttar Pradesh":"उत्तर प्रदेश", "Bihar":"बिहार", "Rajasthan":"राजस्थान", "Gujarat":"गुजरात", "Madhya Pradesh":"मध्य प्रदेश", "Punjab":"पंजाब", "Haryana":"हरियाणा", "West Bengal":"पश्चिम बंगाल", "Karnataka":"कर्नाटक", "Kerala":"केरल", "Tamil Nadu":"तमिलनाडु", "Andhra Pradesh":"आंध्र प्रदेश", "Telangana":"तेलंगाना", "Odisha":"ओडिशा", "Uttarakhand":"उत्तराखंड", "Himachal Pradesh":"हिमाचल प्रदेश", "Jharkhand":"झारखंड", "Chhattisgarh":"छत्तीसगढ़", "Assam":"असम", "Sikkim":"सिक्किम", "Goa":"गोवा", "New York":"न्यूयॉर्क", "England":"इंग्लैंड", "New South Wales":"न्यू साउथ वेल्स"});
 
 Object.assign(HI, {"Rudramsa": "रुद्रांश", "Dwadasamsa": "द्वादशांश", "Rudramsa: mirror natal sign from Aries, then count forward": "रुद्रांश: मेष से जन्म राशि की उलटी गिनती से मिली राशि से आगे गिनें", "Dwadasamsa: count forward from the natal sign": "द्वादशांश: जन्म राशि से आगे गिनें"});
+
+Object.assign(HI, {"Does this kundali show a dosha?": "क्या इस कुंडली में कोई दोष है?", "House pattern matched from ascendant": "लग्न से भाव की शर्त मिली", "Moon or Venus comparison only": "केवल चंद्र या शुक्र से तुलना मिली", "No house pattern matched": "भाव की शर्त नहीं मिली", "Optional traditional remedy": "वैकल्पिक पारंपरिक उपाय", "Nodal enclosure pattern matched": "राहु-केतु के बीच ग्रहों के घिराव की शर्त मिली", "Boundary case: not confirmed": "सीमा पर स्थिति: पुष्टि नहीं", "No nodal enclosure detected": "राहु-केतु के बीच ग्रहों का घिराव नहीं मिला"});
+Object.assign(HI, {
+  "A dosha is a traditional astrological combination considered challenging. A matched rule does not prove harm or predict an event.": "दोष एक पारंपरिक ज्योतिषीय ग्रह संयोजन है जिसे चुनौतीपूर्ण माना जाता है। किसी नियम का मिलना हानि का प्रमाण या किसी घटना की भविष्यवाणी नहीं है।",
+  "Mars is in a checked house from the ascendant. Cancellation rules have not been checked, so this is not a final Manglik verdict.": "मंगल लग्न से जाँचे गए भावों में से एक में है। दोष भंग के नियम नहीं जाँचे गए हैं, इसलिए यह मांगलिक होने का अंतिम निर्णय नहीं है।",
+  "The ascendant check does not match. A separate Moon or Venus comparison matches; this must not be presented as confirmed Manglik dosha.": "लग्न से जाँच में शर्त नहीं मिली। चंद्र या शुक्र से अलग तुलना में शर्त मिली है; इसे पुष्टि किया हुआ मांगलिक दोष न मानें।",
+  "Mars does not match the selected houses from the ascendant, Moon or Venus. No Manglik-specific remedy is suggested.": "मंगल लग्न, चंद्र या शुक्र से चुने गए भावों में नहीं है। मांगलिक दोष का कोई विशेष उपाय नहीं सुझाया गया है।",
+  "If meaningful to you, offer a simple Tuesday prayer to Hanuman or read the Hanuman Chalisa. No paid ceremony is required.": "अपनी आस्था के अनुसार मंगलवार को हनुमान जी की सरल प्रार्थना या हनुमान चालीसा का पाठ कर सकते हैं। किसी सशुल्क अनुष्ठान की आवश्यकता नहीं है।",
+  "All seven classical planets fall on one side of the Rahu-Ketu axis under the selected rule. Traditions disagree about this pattern; severity and cancellations are not assessed.": "चुने गए नियम के अनुसार सातों पारंपरिक ग्रह राहु-केतु अक्ष के एक ओर हैं। इस संयोजन पर परंपराओं में मतभेद हैं; तीव्रता और दोष भंग का आकलन नहीं किया गया है।",
+  "A planet lies on a node boundary. The result is uncertain; no dosha-specific remedy is assigned.": "एक ग्रह राहु या केतु की सीमा पर है। परिणाम अनिश्चित है; दोष का कोई विशेष उपाय नहीं दिया गया है।",
+  "The seven classical planets are not all enclosed on one side of the nodal axis. No Kala Sarpa-specific remedy is suggested.": "सातों पारंपरिक ग्रह राहु-केतु अक्ष के एक ओर नहीं घिरे हैं। कालसर्प दोष का कोई विशेष उपाय नहीं सुझाया गया है।",
+  "If meaningful to you, offer a simple prayer to Shiva or practise quiet meditation. No gemstone or paid ritual is required.": "अपनी आस्था के अनुसार शिव जी की सरल प्रार्थना या शांत ध्यान कर सकते हैं। किसी रत्न या सशुल्क अनुष्ठान की आवश्यकता नहीं है।",
+  "Only these two dosha checks are included. Other doshas are not assessed, so an unmatched result does not mean the kundali is free of every dosha. Sade Sati is shown separately as a transit period.": "केवल इन दो दोषों की जाँच शामिल है। अन्य दोषों का आकलन नहीं हुआ है, इसलिए शर्त न मिलने का अर्थ पूरी कुंडली का सभी दोषों से मुक्त होना नहीं है। साढ़ेसाती को अलग गोचर अवधि के रूप में दिखाया गया है।",
+  "These practices are optional expressions of faith or reflection, not proven ways to remove a dosha or guarantee results.": "ये अभ्यास आस्था या चिंतन के वैकल्पिक तरीके हैं; दोष दूर करने या परिणाम की गारंटी देने के प्रमाणित उपाय नहीं हैं।",
+  "View the exact houses, planetary evidence and calculation limits": "सटीक भाव, ग्रहों का आधार और गणना की सीमाएँ देखें"
+});
+Object.assign(HI, {
+"Yogas in this kundali: reasons and potential benefits":"इस कुंडली के योग: कारण और संभावित लाभ",
+"Seven natal D1 positional checks are shown. A yoga is a traditional planetary combination; formation and strength are separate questions. Selecting D2-D12 does not change these natal checks.":"जन्म राशि कुंडली के सात स्थिति-आधारित नियम जाँचे गए हैं। योग एक पारंपरिक ग्रह संयोजन है; योग बनना और उसका बल अलग विषय हैं। अन्य वर्ग कुंडली चुनने से ये जन्म-आधारित जाँचें नहीं बदलतीं।",
+"Yoga checks are unavailable in this report. Generate again after the calculation service is updated.":"इस विश्लेषण में योगों की जाँच उपलब्ध नहीं है। गणना सेवा के अद्यतन होने पर फिर से विश्लेषण बनाएँ।",
+"None of the seven checked positional yoga rules matched. This does not rule out other yogas.":"जाँचे गए सात स्थिति-आधारित योगों में से कोई शर्त पूरी नहीं हुई। इसका अर्थ अन्य सभी योगों का अनुपस्थित होना नहीं है।",
+"View yoga rules that did not match":"जो योग नियम नहीं मिले उन्हें देखें",
+"Positional rule matched":"स्थिति का नियम मिला",
+"Positional rule not matched":"स्थिति का नियम नहीं मिला",
+"Why this result?":"यह परिणाम क्यों?",
+"Natal house":"जन्म भाव",
+"Jupiter house from Moon:":"चंद्र से बृहस्पति का भाव:",
+"Traditional potential benefit":"पारंपरिक संभावित लाभ",
+"Traditional possible challenge":"पारंपरिक संभावित चुनौती",
+"The checked rule is absent. No benefit is attributed to this yoga.":"जाँचा गया नियम नहीं मिला। इस योग के कारण कोई लाभ नहीं बताया गया है।",
+"Rule reference":"नियम का संदर्भ",
+"Gaja Kesari (basic Moon-Jupiter condition)":"गजकेसरी (चंद्र-बृहस्पति की मूल शर्त)",
+"Budha Aditya (same-sign condition)":"बुधादित्य (एक राशि की शर्त)",
+"Ruchaka":"रुचक", "Bhadra":"भद्र", "Hamsa":"हंस", "Malavya":"मालव्य", "Shasha":"शश",
+"Jupiter is in house 1, 4, 7 or 10 from the Moon":"बृहस्पति चंद्र से पहले, चौथे, सातवें या दसवें भाव में है",
+"Sun and Mercury occupy the same sign":"सूर्य और बुध एक ही राशि में हैं",
+"Planet occupies an own or exaltation sign":"ग्रह अपनी या उच्च राशि में है",
+"Planet is in house 1, 4, 7 or 10 from the ascendant":"ग्रह लग्न से पहले, चौथे, सातवें या दसवें भाव में है",
+"Traditionally associated with learning, perspective and thoughtful guidance.":"परंपरा में इसे ज्ञान, व्यापक दृष्टि और विवेकपूर्ण मार्गदर्शन से जोड़ा जाता है।",
+"Traditionally associated with clear expression, analytical learning and practical skill.":"परंपरा में इसे स्पष्ट अभिव्यक्ति, विश्लेषणात्मक अध्ययन और व्यावहारिक कौशल से जोड़ा जाता है।",
+"Traditionally associated with courage, initiative and disciplined leadership.":"परंपरा में इसे साहस, पहल और अनुशासित नेतृत्व से जोड़ा जाता है।",
+"Traditionally associated with reasoning, communication and organisation.":"परंपरा में इसे तर्क, संवाद और संगठन क्षमता से जोड़ा जाता है।",
+"Traditionally associated with learning, ethical reflection and mentoring.":"परंपरा में इसे अध्ययन, नैतिक चिंतन और मार्गदर्शन से जोड़ा जाता है।",
+"Traditionally associated with creativity, cooperation and appreciation of beauty.":"परंपरा में इसे रचनात्मकता, सहयोग और सौंदर्यबोध से जोड़ा जाता है।",
+"Traditionally associated with patience, responsibility and sustained organisation.":"परंपरा में इसे धैर्य, जिम्मेदारी और निरंतर व्यवस्था से जोड़ा जाता है।",
+"Positional conditions only. Combustion, aspects, cancellations, full strength and Dasha activation are not assessed. Benefits are traditional associations, not promised outcomes.":"केवल ग्रह स्थिति की शर्तें जाँची गई हैं। अस्त अवस्था, दृष्टि, योग भंग, पूर्ण बल और दशा में सक्रियता का आकलन नहीं हुआ है। लाभ पारंपरिक मान्यताएँ हैं, निश्चित परिणाम नहीं।",
+"Checked houses:":"जाँचे गए भाव:", "from Rahu":"राहु से",
+"Mars symbolises assertiveness and conflict in this tradition. These house comparisons are associated with impatience or friction in close relationships; they do not establish marriage failure, harm to a spouse or a specific event.":"इस परंपरा में मंगल साहस और संघर्ष का प्रतीक है। इन भावों की तुलना को निकट संबंधों में अधीरता या मतभेद से जोड़ा जाता है; इससे विवाह विफलता, जीवनसाथी को हानि या किसी विशेष घटना की पुष्टि नहीं होती।",
+"For a Moon or Venus comparison alone, this theme is conditional. Cancellation and compatibility checks could change the interpretation.":"केवल चंद्र या शुक्र से तुलना में यह विषय सशर्त है। दोष भंग और अनुकूलता की जाँच से व्याख्या बदल सकती है।",
+"Some traditions interpret nodal enclosure as a theme of obstacles, restlessness or repeated changes in direction. The geometry does not demonstrate that these problems will occur, and this disputed pattern cannot identify a specific loss, illness or failure.":"कुछ परंपराएँ राहु-केतु के बीच ग्रहों के घिराव को बाधाओं, बेचैनी या बार-बार दिशा बदलने से जोड़ती हैं। यह स्थिति इन समस्याओं के होने का प्रमाण नहीं है और इस विवादित संयोजन से किसी विशेष हानि, बीमारी या विफलता की पहचान नहीं होती।",
+"Limited checks: two doshas, seven positional yoga rules and sign-level dignities. Other yogas and doshas are not assessed; matched positions do not establish strength or outcomes.":"सीमित जाँच: दो दोष, सात स्थिति-आधारित योग नियम और राशि-स्तर का उच्च-नीच वर्गीकरण। अन्य योग और दोष नहीं जाँचे गए हैं; स्थिति मिलने से बल या परिणाम की पुष्टि नहीं होती।",
+"Yoga positional rules: chapters 11.2 and 11.4":"योगों के स्थिति नियम: अध्याय ११.२ और ११.४"
+});
+Object.assign(HI, {"Qualifying signs:":"मान्य राशियाँ:"});

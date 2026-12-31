@@ -1,5 +1,6 @@
 """Transparent traditional chart patterns and reflective planetary themes."""
 from app.domain.dasha import LORDS
+from app.domain.yogas import yoga_checks
 
 # Original concise interpretations; these are not event predictions.
 PROFILES = {
@@ -16,6 +17,7 @@ PROFILES = {
 HOUSE_TOPICS = ("identity and approach", "values and communication", "initiative and learning", "home and belonging", "creativity and study", "daily responsibilities", "partnership and cooperation", "change and shared responsibilities", "learning and guiding principles", "work and public responsibilities", "networks and shared goals", "rest and reflection")
 SIGN_LORDS = ("Mars", "Venus", "Mercury", "Moon", "Sun", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Saturn", "Jupiter")
 SOURCES = [
+    {"title": "Yoga positional rules: chapters 11.2 and 11.4", "url": "https://studylib.net/doc/27576134/basic-vedic-astrology-pvr-narsimha-rao"},
     {"title": "Manglik rules and school differences", "url": "https://www.drikpanchang.com/jyotisha/mangal-dosha/mangal-dosha-calculator.html?lang=en"},
     {"title": "Kala Sarpa conventions and disagreements", "url": "https://www.drikpanchang.com/jyotisha/kalasarpa-yoga/info/kalasarpa-yoga.html"},
     {"title": "Sade Sati definition", "url": "https://en.wikipedia.org/wiki/Sade_Sati"},
@@ -78,4 +80,5 @@ def chart_patterns(planets: list[dict], ascendant: float, include_second: bool =
             "focus": "Traditionally associated with learning and perspective; use it as a prompt for mentoring and reflection, not a guarantee of success." if jupiter_house in (1, 4, 7, 10) else "The basic positional condition is absent, so this report does not attribute an effect to this yoga."}
     dignity = [{"planet": p["name"], "sign": p["sign"], "status": p["dignity"]} for p in planets if p["dignity"] in ("exalted", "debilitated")]
     return {"manglik": manglik, "kala_sarpa": kala, "supportive_pattern": yoga, "sign_dignities": dignity,
-            "scope": "Limited checks: Manglik house pattern, strict Kala Sarpa enclosure, Moon-Jupiter kendra and sign-level exaltation/debilitation. Other yogas and doshas are not assessed."}
+            "yogas": yoga_checks(planets, ascendant),
+            "scope": "Limited checks: two doshas, seven positional yoga rules and sign-level dignities. Other yogas and doshas are not assessed; matched positions do not establish strength or outcomes."}

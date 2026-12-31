@@ -21,7 +21,7 @@ test("generated narratives translate variables without losing facts",()=>{
 });
 
 test("all static presentation text and accessible labels have Hindi translations",()=>{
- const files=["app/page.tsx","components/brand.tsx","components/chart.tsx","components/dasha.tsx","components/planet-details.tsx","components/insights.tsx","components/place-picker.tsx"];
+ const files=["app/page.tsx","components/brand.tsx","components/chart.tsx","components/dasha.tsx","components/planet-details.tsx","components/insights.tsx","components/dosha-summary.tsx","components/yoga-summary.tsx","components/place-picker.tsx"];
  const missing=[];
  for(const file of files){const absolute=path.resolve(".",file);const source=ts.createSourceFile(file,fs.readFileSync(absolute,"utf8"),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);function visit(node){let text;if(ts.isJsxText(node))text=node.text.replace(/\s+/g," ").trim().replaceAll("&amp;","&");if(ts.isJsxAttribute(node)&&["aria-label","title","placeholder","alt"].includes(node.name.getText(source))&&node.initializer&&ts.isStringLiteral(node.initializer))text=node.initializer.text;if(text&&/[a-z]/i.test(text)&&!/^grahaved\.com$/i.test(text)&&/[a-z]/i.test(hi(text)))missing.push(file+": "+text);ts.forEachChild(node,visit);}visit(source);}
  assert.deepEqual(missing,[]);
