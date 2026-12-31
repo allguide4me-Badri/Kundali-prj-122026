@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field
 from app.domain.models import Ayanamsa, NodeMode
@@ -15,3 +15,8 @@ class PositionRequest(BaseModel):
     fold: Annotated[int, Field(ge=0, le=1)] | None = None
     ayanamsa: Ayanamsa = Ayanamsa.LAHIRI
     nodes: NodeMode = NodeMode.MEAN
+
+
+class InsightsRequest(PositionRequest):
+    as_of: date = Field(ge=date(1213, 1, 1), le=date(2358, 12, 31))
+    manglik_include_second: bool = True

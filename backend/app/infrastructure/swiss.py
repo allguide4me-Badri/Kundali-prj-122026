@@ -48,3 +48,25 @@ class SwissEphemeris:
                                          -rahu.latitude, rahu.distance_au, rahu.speed))
             _, angles = swe.houses_ex(jd, latitude, longitude, b"W", swe.FLG_SIDEREAL)
             return Sky(jd, swe.get_ayanamsa_ut(jd), angles[0] % 360, tuple(positions), str(swe.version))
+
+
+    def saturn_at(self, instant: datetime, ayanamsa: Ayanamsa) -> tuple[float, float]:
+        """Geocentric sidereal Saturn longitude and speed; independent of location."""
+        if instant.tzinfo is None or instant.utcoffset() is None:
+            raise ValueError("An aware datetime is required")
+        utc = instant.astimezone(timezone.utc)
+        if not 1200 <= utc.year <= 2399:
+            raise ValueError("Supported ephemeris interval is 1200-2399 UTC")
+        mode = {Ayanamsa.LAHIRI: swe.SIDM_LAHIRI, Ayanamsa.RAMAN: swe.SIDM_RAMAN,
+                Ayanamsa.KRISHNAMURTI: swe.SIDM_KRISHNAMURTI}[ayanamsa]
+        with _LOCK:
+            swe.set_sid_mode(mode)
+            try:
+                _, jd = swe.utc_to_jd(utc.year, utc.month, utc.day, utc.hour, utc.minute,
+                                      utc.second + utc.microsecond / 1e6, swe.GREG_CAL)
+                values, returned = swe.calc_ut(jd, swe.SATURN, swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED)
+            except swe.Error as exc:
+                raise RuntimeError("Swiss Ephemeris Saturn calculation failed") from exc
+            if returned & swe.FLG_SWIEPH != swe.FLG_SWIEPH:
+                raise RuntimeError("Requested Swiss ephemeris backend unavailable")
+            return values[0] % 360, values[3]

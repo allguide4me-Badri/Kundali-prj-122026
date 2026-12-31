@@ -1,7 +1,8 @@
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from app.api.schemas import PositionRequest
+from app.api.schemas import InsightsRequest, PositionRequest
+from app.application.insights import InsightsService
 from app.application.positions import PositionService
 from app.infrastructure.swiss import SwissEphemeris
 
@@ -36,3 +37,8 @@ def health():
 @app.post("/api/v1/planets/positions")
 def positions(request: PositionRequest, service: PositionService = Depends(get_positions)):
     return service.execute(request)
+
+
+@app.post("/api/v1/charts/insights")
+def insights(request: InsightsRequest):
+    return InsightsService().execute(request)

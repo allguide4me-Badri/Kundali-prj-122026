@@ -255,3 +255,61 @@ tbody tr:hover { background: #f2f5eb; }
 .placement-settings { margin: 18px 0 0; color: #294b39; }
 .placement-settings summary { font-size: .875rem; font-weight: 600; line-height: 1.7; margin-bottom: 10px; }
 @container (min-width: 780px) { .placement-facts > div { grid-template-columns: 1fr; gap: 2px; } .placement-facts dd { text-align: left; } }
+
+/* Personal report: readable evidence, dates and optional practices. */
+.insights-panel { margin-top: 28px; overflow: hidden; }
+.insights-intro { padding: 0 24px; color: var(--muted); font-size: .9375rem; line-height: 1.8; }
+.insights-controls { padding: 10px 24px 24px; display: flex; flex-wrap: wrap; gap: 18px; align-items: end; }
+.insights-controls label { flex: 1; min-width: 230px; margin: 0; }
+.insights-controls .primary-button { width: auto; min-width: 230px; }
+.insights-panel > .error-banner { margin: 0 24px 24px; }
+.insights-report { padding: 0 24px 24px; }
+.insights-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 18px 0; }
+.insights-toolbar p { color: var(--muted); font-size: .875rem; line-height: 1.8; }
+.insights-toolbar > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.report-notice { padding: 12px 16px; background: #eef4e7; border: 1px solid #cad9be; border-radius: 8px; color: #2c5131; font-size: .875rem; }
+.insights-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.insights-summary article { padding: 20px; background: #f0f5e9; border: 1px solid #d4dfc9; border-radius: 10px; }
+.insights-summary small, .cycle-dates small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: #425b39; }
+.insights-summary h3 { font-size: 1.25rem; line-height: 1.5; margin: 14px 0 10px; }
+.insights-summary p { font-size: .875rem; color: #4b6147; line-height: 1.8; }
+.insights-section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.insights-section h3 { font-size: 1.375rem; line-height: 1.5; margin: 0 0 12px; }
+.insights-section h4 { font-size: 1rem; line-height: 1.6; margin: 14px 0; }
+.insights-section p, .insights-method p { font-size: .9375rem; line-height: 1.8; color: #465d47; }
+.insights-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.insights-section details, .insights-method { color: #38533d; font-size: .875rem; margin: 16px 0 0; }
+.insights-section summary, .insights-method summary { font-size: .875rem; font-weight: 600; line-height: 1.8; padding: 8px 0; margin: 0; }
+.cycle-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.cycle-dates > div { padding: 18px; background: #f5f1e4; border: 1px solid #ded0b1; border-radius: 9px; }
+.cycle-dates strong { display: block; font-size: 1.125rem; line-height: 1.7; margin-top: 10px; color: #5b421d; }
+.year-outlook-grid, .pattern-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.year-outlook, .pattern-card { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: #fffef8; }
+.year-outlook .section-kicker { line-height: 1.8; }
+.pattern-status { display: inline-block; padding: 5px 10px; border: 1px solid #c8d5bc; background: #eff4e7; color: #34502e; border-radius: 7px; font-size: .8125rem; font-weight: 700; }
+.pattern-card .placement-facts > div { grid-template-columns: 1fr; gap: 2px; }
+.pattern-card .placement-facts dd { text-align: left; }
+.planet-insight-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.insights-section .planet-insight { border: 1px solid var(--line); border-radius: 9px; margin: 0; padding: 14px 16px; background: #f5f8f0; align-self: start; }
+.planet-insight summary { padding: 0; }
+.planet-insight summary strong { font-size: 1rem; }
+.planet-insight summary span { display: block; font-size: .8125rem; font-weight: 500; margin-top: 5px; color: #4b6147; }
+.insight-events { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.insight-events li { padding: 16px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 6px; }
+.insight-events time { font-size: .8125rem; color: #5b4930; font-variant-numeric: tabular-nums; }
+.insight-events strong { font-size: .9375rem; line-height: 1.7; }
+.insight-events span { font-size: .8125rem; color: var(--muted); }
+.insights-method { padding-top: 18px; border-top: 1px solid var(--line); }
+.insights-method li { margin: 10px 0; }
+.insights-method a { text-decoration: underline; text-underline-offset: 3px; color: #24543c; line-height: 1.8; }
+@media(max-width:1250px) { .year-outlook-grid, .pattern-grid, .planet-insight-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .insights-summary { grid-template-columns: 1fr; } }
+@media(max-width:700px) { .insights-intro { padding: 0 20px; } .insights-controls { padding: 10px 20px 24px; } .insights-controls label, .insights-controls .primary-button { width: 100%; min-width: 0; flex-basis: 100%; } .insights-report { padding: 0 20px 20px; } .cycle-dates, .year-outlook-grid, .pattern-grid, .planet-insight-grid, .insight-events { grid-template-columns: 1fr; } .insights-section-heading { align-items: start; } .insights-toolbar { align-items: start; } .year-outlook, .pattern-card { padding: 16px; } }
+@media print { .insights-controls, .insights-toolbar button, .insights-section-heading .segmented { display: none; } .insights-summary { grid-template-columns: repeat(3,minmax(0,1fr)); } .year-outlook-grid, .pattern-grid, .planet-insight-grid { grid-template-columns: 1fr; } .year-outlook, .pattern-card, .planet-insight { break-inside: avoid; } }
+html[lang="hi"] { --font-ui: "Nirmala UI", "Mangal", "Noto Sans Devanagari", "Segoe UI", sans-serif; }
+html[lang="hi"] body { line-height: 1.85; }
+html[lang="hi"] .eyebrow, html[lang="hi"] .section-kicker, html[lang="hi"] .summary-card small, html[lang="hi"] th { letter-spacing: 0; }
+html[lang="hi"] .page-heading h1 { line-height: 1.45; }
+html[lang="hi"] h2, html[lang="hi"] h3, html[lang="hi"] .chart-heading h2 { line-height: 1.6; }
+html[lang="hi"] nav a, html[lang="hi"] nav button { white-space: normal; }
+html[lang="hi"] .grahaved-wordmark { font-family: var(--font-ui); font-weight: 650; letter-spacing: 0; }
+html[lang="hi"] .language { white-space: nowrap; }

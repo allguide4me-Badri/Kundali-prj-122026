@@ -76,3 +76,11 @@ The dashboard chart selector supports Rashi, Hora, Drekkana, Chaturthamsa, Panch
 ## Dasha details
 
 The dashboard Dasha section shows Moon-based Vimshottari: birth balance, Mahadasha, Antardasha and Pratyantardasha across 120 years after birth. Expand periods for details and choose a UTC date/time to find its active lords. Period dates display in the calculated birth timezone. The explicit year convention is 365.25 days; see [Dasha calculation rules](docs/calculations.md#vimshottari-dasha). Generate a chart with your own birth details to see your timeline; the initial chart is an example.
+
+## Personal insights
+
+After generating a birth chart, open **Personal insights**, select a reference date and Manglik house convention, then choose **Generate personal insights**. The report includes five past and three future anniversary intervals, dated Dasha evidence, Sade Sati phases with retrograde interruptions, Manglik/Kala Sarpa positional checks, a basic supportive Moon-Jupiter pattern, and all nine planets' nakshatras, natural classifications and optional reflective practices. Copy a summary or print the visible report. These are traditional interpretations and limited named checks, not verified past events, guaranteed predictions, comprehensive dosha detection or medical/financial advice. See [the complete report conventions](docs/calculations.md#personal-insights-sade-sati-and-limited-pattern-checks).
+
+## Hindi and English
+
+The language control applies to navigation, forms, chart labels, all nine planets and 27 nakshatras, Dasha periods, calculated planet details and personal insights. Hindi includes localized report narratives, optional practices, dates, numerals, validation messages, source labels and copied summaries. The preference is remembered in this browser. Switching languages keeps the existing chart and generated report; it does not rerun calculations. Names and locations entered by the user, input values, technical identifiers and external URLs are preserved. Browser-owned date-picker controls follow the browser/platform language; application labels and displayed report dates use the chosen language. Print uses the selected application language.
