@@ -181,3 +181,22 @@ Object.assign(HI, {
 "Questions":"प्रश्न"
 });
 Object.assign(HI, {"Daily sections":"दैनिक पृष्ठ के भाग", "Change place or date":"स्थान या तिथि बदलें", "Coordinates and calculation options":"अक्षांश-देशांतर और गणना विकल्प"});
+Object.assign(HI, {
+"Source code & licence":"स्रोत कोड और लाइसेंस",
+"Grahaved is free software under the GNU Affero General Public License, version 3. You may redistribute and modify it under that licence.":"ग्रहवेद जीएनयू अफ़ेरो जनरल पब्लिक लाइसेंस, संस्करण ३ के अंतर्गत मुक्त सॉफ़्टवेयर है। उस लाइसेंस की शर्तों के अनुसार आप इसे पुनर्वितरित और संशोधित कर सकते हैं।",
+"This software comes without any warranty, including implied warranties of merchantability or fitness for a particular purpose.":"यह सॉफ़्टवेयर किसी वारंटी के बिना दिया गया है। इसमें व्यापार योग्य होने या किसी विशेष उद्देश्य के अनुकूल होने की निहित वारंटी भी शामिल नहीं है।",
+"Copyright © 2026–2027 Grahaved contributors.":"कॉपीराइट © २०२६–२०२७ ग्रहवेद योगदानकर्ता।",
+"Source for this release":"इस संस्करण का स्रोत कोड",
+"Download application source":"ऐप का स्रोत कोड डाउनलोड करें",
+"Download calculation engine source":"गणना इंजन का स्रोत कोड डाउनलोड करें",
+"Read the full licence":"पूरा लाइसेंस पढ़ें",
+"View this release on GitHub":"इस संस्करण का स्रोत भंडार देखें",
+"Release commit":"संस्करण की पहचान",
+"Release downloads are prepared during a production build. The repository contains the development source.":"प्रकाशित संस्करण बनाते समय स्रोत कोड के डाउनलोड तैयार किए जाते हैं। स्रोत भंडार में विकास के दौरान का कोड उपलब्ध है।",
+"View development source":"विकास का स्रोत कोड देखें",
+"Third-party notices":"अन्य पक्षों की सूचनाएँ",
+"Third-party software and datasets retain their own licences and attribution notices.":"अन्य पक्षों के सॉफ़्टवेयर और डेटा के अपने लाइसेंस तथा श्रेय संबंधी सूचनाएँ लागू रहती हैं।",
+"Read third-party notices":"अन्य पक्षों की सूचनाएँ पढ़ें",
+"Download frontend dependency notices":"वेबसाइट के सहायक सॉफ़्टवेयर की सूचनाएँ डाउनलोड करें",
+"Sharing application source does not publish your birth details, passwords or private credentials.":"ऐप का स्रोत कोड साझा करने से आपके जन्म विवरण, पासवर्ड या निजी प्रवेश जानकारी प्रकाशित नहीं होती।"
+});

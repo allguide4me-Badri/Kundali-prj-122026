@@ -8,7 +8,7 @@ const require=createRequire(import.meta.url),ts=require('typescript');
 function moduleAt(file,cache=new Map()) {if(!path.extname(file))file+='.ts';if(cache.has(file))return cache.get(file);const m={exports:{}};cache.set(file,m.exports);new Function('require','module','exports',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText)(name=>name.startsWith('.')?moduleAt(path.resolve(path.dirname(file),name),cache):require(name),m,m.exports);cache.set(file,m.exports);return m.exports;}
 const {PAGE_INFO,pageMetadata,WEBSITE_SCHEMA}=moduleAt(fileURLToPath(new URL('../lib/seo.ts',import.meta.url)));
 test('public pages have unique self-canonicals, descriptions and matching social URLs',()=>{
- assert.equal(PAGE_INFO.length,11);assert.equal(new Set(PAGE_INFO.map(p=>p.path)).size,11);
+ assert.equal(PAGE_INFO.length,12);assert.equal(new Set(PAGE_INFO.map(p=>p.path)).size,12);assert.ok(PAGE_INFO.some(p=>p.path==='/source'));
  for(const p of PAGE_INFO){const meta=pageMetadata(p.path);assert.equal(meta.alternates.canonical,p.path);assert.equal(meta.openGraph.url,'https://grahaved.com'+p.path);assert.ok(meta.description.length>25);assert.equal(meta.description,p.description.en);assert.ok(p.title.hi&&!/[a-z]/i.test(p.title.hi));}
  assert.ok(WEBSITE_SCHEMA['@graph'].some(x=>x['@type']==='WebSite'));assert.equal(JSON.stringify(WEBSITE_SCHEMA).includes('SearchAction'),false);
 });

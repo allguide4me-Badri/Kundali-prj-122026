@@ -8,18 +8,36 @@ from app.api.schemas import InsightsRequest, PositionRequest
 from app.application.insights import InsightsService
 from app.application.daily import DailyService
 from app.application.positions import PositionService
+from app.application.source import source_information
 from app.domain.models import EphemerisProvider
 from app.infrastructure.swiss import SwissEphemeris
 
 app = FastAPI(title="Grahaved Calculation API", version="0.1.0",
+              license_info={"name": "GNU Affero General Public License v3", "identifier": "AGPL-3.0-only"},
               description="Phases 1–2: verified astronomical adapter and traditional position labels. Interpretation is not scientific prediction.")
 
 
 @lru_cache(maxsize=1)
 def get_engine() -> EphemerisProvider:
-    # Composition root: the validated replacement will be selected here only
-    # after the accuracy, data licensing and resource gates are satisfied.
+    # The project now selects the existing engine under the AGPL route.
+    # Experimental replacement work remains outside the production package.
     return SwissEphemeris()
+
+
+@app.middleware("http")
+async def source_offer(request, call_next):
+    try:
+        information = source_information()
+    except RuntimeError:
+        return JSONResponse(status_code=503, content={"error": {"code": "source_unavailable", "message": "Release source configuration is unavailable"}})
+    response = await call_next(request)
+    response.headers["X-Source-Code"] = information["source_url"]
+    return response
+
+
+@app.get("/api/v1/source")
+def source():
+    return source_information()
 
 
 def get_positions(engine=Depends(get_engine)) -> PositionService:

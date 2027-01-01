@@ -1,5 +1,13 @@
 # Zero-cost migration — stage 1
 
+**Current policy — AGPL release, 2027-01-01:** the owner has chosen public
+AGPL-3.0-only application source and the existing Swiss engine's AGPL route.
+The earlier proprietary-source/Swiss-removal acceptance criteria are superseded
+for this release. Licence metadata, retained notices and exact-release source
+downloads are implemented; see [AGPL release instructions](docs/AGPL_RELEASE.md).
+No main merge, visibility change or production deployment is part of this work.
+The migration/prototype sections below are historical, not current release gates.
+
 **Current update — stage 2:** a locally tested Skyfield/JPL prototype now exists,
 but a measured historical/future ascendant compatibility blocker prevents the
 runtime switch. Full local results: **1,169 backend and 49 frontend tests passed**.

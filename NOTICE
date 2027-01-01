@@ -1,0 +1,29 @@
+Grahaved / Kundali Project
+Copyright (C) 2026-2027 Grahaved contributors.
+
+Original application source, build scripts and original project documentation
+are licensed under GNU Affero General Public License version 3 only
+(SPDX-License-Identifier: AGPL-3.0-only). See LICENSE for the complete terms.
+You may redistribute and modify the covered work under those terms.
+The software is provided WITHOUT ANY WARRANTY, including implied warranties
+of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+This licensing choice was adopted on 2027-01-01. It replaces the project's
+earlier intention to keep its original application source proprietary.
+
+Third-party software, bundled datasets and separately identified material
+retain their own copyright and licence notices. This notice does not relicense
+those materials or grant rights to third-party trademarks. See
+THIRD_PARTY_NOTICES.md, third_party/notices/ and docs/AGPL_RELEASE.md.
+
+The existing Swiss Ephemeris engine is used through its AGPL licensing route.
+Its original copyright and licence notice is preserved, unmodified, at
+third_party/notices/pyswisseph3/LICENSE. No professional licence is claimed.
+
+Network users can obtain release source through the website's
+"Source code & licence" link at /source. Production builds generate an archive
+of their exact Git commit and a verified, unmodified Swiss source archive.
+API users can discover source information at /api/v1/source.
+
+Private credentials, customer/birth records and access logs are not part of
+the published application source offer.

@@ -10,3 +10,4 @@ node_modules/
 .env.local
 .local-logs/
 build/
+frontend/public/source/

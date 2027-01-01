@@ -1,0 +1,11 @@
+{
+  "pyswisseph3": {
+    "version": "3.2.1",
+    "filename": "pyswisseph3-3.2.1.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/51/27/dded393a460c713165197430703c3ae3d08271da95a328fcda6a487f71f8/pyswisseph3-3.2.1.tar.gz",
+    "sha256": "f34e4f4833b8bcd955d0266c3917bbccc63400d78a98c26e23e9c3be277f5539",
+    "bytes": 7516284,
+    "metadata_source": "https://pypi.org/pypi/pyswisseph3/3.2.1/json",
+    "contains": "Official binding sources and the libswe engine sources, including their original licences; redistributed unmodified."
+  }
+}

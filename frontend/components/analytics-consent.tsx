@@ -31,7 +31,7 @@ export function AnalyticsConsent({measurementId}:{measurementId?:string}) {
   }
   return localize(<>
     {configured&&choice==="granted"&&!blocked&&<Script id="grahaved-ga4" src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} strategy="afterInteractive" onReady={()=>setLoaded(true)} />}
-    <footer className="site-privacy"><a href="/privacy">Privacy &amp; analytics</a>{configured&&<button type="button" onClick={()=>setManage(true)}>Analytics preferences</button>}</footer>
+    <footer className="site-privacy"><a href="/privacy">Privacy &amp; analytics</a><a href="/source">Source code &amp; licence</a>{configured&&<button type="button" onClick={()=>setManage(true)}>Analytics preferences</button>}</footer>
     {ready&&configured&&(choice===null||manage)&&<section className="analytics-choice" role="region" aria-labelledby="analytics-choice-title"><div><h2 id="analytics-choice-title">Optional visitor analytics</h2><p>Help us understand which public pages are useful. Analytics is optional. Birth details and chart readings are not included in our page-view events.</p>{blocked&&<p>Your browser's privacy signal keeps analytics off.</p>}<a href="/privacy">Read our privacy information</a></div><div className="analytics-actions"><button type="button" className="outline-button" onClick={()=>choose("denied")}>No thanks</button><button type="button" className="outline-button" disabled={blocked} onClick={()=>choose("granted")}>Allow analytics</button></div></section>}
   </>);
 }

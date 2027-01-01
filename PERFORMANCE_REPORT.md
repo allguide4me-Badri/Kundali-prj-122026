@@ -1,5 +1,13 @@
 # Performance and hosting — migration stage 1
 
+**Current release:** Swiss is retained under AGPL, so candidate Skyfield timings
+below are not production estimates. Source downloads are static release files,
+prepared at build time. The verified Swiss source archive adds about 7.17 MiB
+alongside the compressed project source and installed frontend notices. There
+are no new paid services or runtime source downloads. Live deployment memory,
+traffic and capacity were not measured by this change. See
+[release behavior](docs/AGPL_RELEASE.md).
+
 **Stage-two update:** the attributed full-range candidate kernel is 124,320,832
 bytes (118.56 MiB). Limited workstation probes measured one sunrise at about
 0.108 s and 100 weekly Saturn queries at about 0.646 s. Application cold start,

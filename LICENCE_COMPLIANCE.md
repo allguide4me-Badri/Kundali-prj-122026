@@ -1,5 +1,15 @@
 # Licence compliance — migration stage 1
 
+**Current choice — AGPL, 2027-01-01:** original application source is now
+AGPL-3.0-only and Swiss is retained under the AGPL route, as authorized by the
+owner. This supersedes the earlier private-source requirement. Root LICENSE and
+NOTICE, Python/npm metadata, a bilingual network source offer, verified Swiss
+source archive and retained dependency notices implement that choice. The
+engine licence fee is zero when the AGPL conditions are fulfilled; no
+professional licence is claimed. This is not certification of past deployments
+or every platform's native obligations. See [release scope](docs/AGPL_RELEASE.md).
+The private-source migration findings below remain historical evidence.
+
 **Stage-two update:** the MIT/BSD-led Skyfield candidate graph has been evaluated
 locally, with exact installed notices preserved, including NumPy's native/GCC
 runtime exception conditions. An attributed 124,320,832-byte JPL candidate

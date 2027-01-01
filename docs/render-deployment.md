@@ -4,7 +4,14 @@ The repository's `render.yaml` defines two **Free** web services and a shared `g
 
 ## Deploy the Blueprint
 
-1. Resolve the Swiss Ephemeris licensing choice documented in the README before activating a public service. Free hosting is separate from the library's AGPL/commercial licensing options; this configuration does not select or grant a license.
+The current AGPL/source-offer changes are on `dev` and have not been deployed.
+The Blueprint still targets `main`, which is intentionally unchanged. Do not
+assume an older main-branch build contains this source offer. A future,
+separately authorized release must deploy the reviewed licensing changes and
+matching frontend/API commit. Follow [AGPL release instructions](AGPL_RELEASE.md)
+and verify source downloads before opening that release to users.
+
+1. Verify the chosen AGPL source offer documented in the README before activating a public service. The project now selects AGPL rather than a paid Swiss professional licence. Free hosting does not remove the source/notice obligations, and this configuration does not itself certify a live deployment.
 2. Open [Deploy Grahaved to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fallguide4me-Badri%2FKundali-prj-122026). Alternatively, use **New > Blueprint** in the dashboard and select `allguide4me-Badri/Kundali-prj-122026`, branch `main`, Blueprint path `render.yaml`.
 3. If Render requests GitHub authorization, allow access to this repository. Review the proposed services and verify **Free** for both `grahaved-api` and `grahaved-web` before confirming. If Render prompts for payment or a paid compute plan, stop and review rather than upgrading.
 4. Wait for both builds to finish. Open `grahaved-web` using the actual `onrender.com` URL shown in its dashboard. Names may receive a suffix; do not guess the service URL.

@@ -1,5 +1,11 @@
 # Calculation validation — migration stage 1
 
+**Current release decision:** retain Swiss under AGPL. No astronomy formulas,
+existing numerical expectations, request contracts or supported date intervals
+were changed for this licensing release. The local suite including source-offer
+checks passed **1,172 backend tests**. Prototype differences below do not affect
+the retained active engine. See [AGPL release instructions](docs/AGPL_RELEASE.md).
+
 **Stage-two update:** seven independent JPL Horizons coordinate checks and one
 actual kernel-coverage check now pass. A 48-snapshot compatibility comparison
 found up to **0.84253 degrees** of ascendant difference. The runtime switch is

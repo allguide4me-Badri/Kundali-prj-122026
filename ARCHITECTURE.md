@@ -1,5 +1,13 @@
 # Calculation architecture — migration stage 1
 
+**Current release:** the existing Swiss adapter remains selected under the
+owner-authorized AGPL route. A new `/source` page serves release-specific
+application/engine source archives prepared before the frontend build. API
+source metadata is exposed at `/api/v1/source` and in `X-Source-Code`. No public
+calculation response body or engine algorithm changed. See the
+[release/source architecture](docs/AGPL_RELEASE.md). The prototype discussion
+below is historical and is not the current deployment strategy.
+
 **Stage-two update:** `prototypes/skyfield_provider.py` implements experimental
 astronomy operations for evaluation, outside the packaged `backend` tree.
 `scripts/prepare_ephemeris.py` provisions candidate data explicitly. The API

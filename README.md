@@ -2,13 +2,21 @@
 
 Vedic wisdom. A clearer view of your sky.
 
+**Open-source licence:** this application's original code is released under
+[GNU AGPL version 3 only](LICENSE), adopted on 1 January 2027. The project now
+uses the existing Swiss Ephemeris engine through its AGPL route. This replaces
+the earlier proprietary-source migration plan; the Skyfield experiment remains
+inactive. See [source availability and release instructions](docs/AGPL_RELEASE.md)
+and [third-party notices](THIRD_PARTY_NOTICES.md). No paid Swiss professional
+licence or API subscription is selected by this route.
+
 The application is branded for **grahaved.com**. See [brand assets and usage](docs/branding.md) for the logo, favicon, palette and social preview. Domain deployment is separate from the local application setup below.
 
 ## Render free testing
 
 The [Render Blueprint](render.yaml) configures the Next.js frontend and Python API on **Free** instances with a shared testing environment group. See [deployment instructions and free-plan limits](docs/render-deployment.md). No paid services or database are configured.
 
-[Deploy to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fallguide4me-Badri%2FKundali-prj-122026) after resolving the Swiss Ephemeris licensing choice below.
+[Deploy to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fallguide4me-Badri%2FKundali-prj-122026) only after verifying the AGPL source offer for the exact release as described below. This change does not deploy or merge into main.
 
 Working Phases 1 and 2 of the requested Vedic astrology application, on Python 3.11, with an integrated Next.js / React / TypeScript dashboard. The remaining features are tracked in [the roadmap](docs/architecture.md). No placeholder endpoints return invented calculations.
 
@@ -63,7 +71,7 @@ The response includes UTC and local timestamps, UT1 Julian day, ayanamsa, sidere
 
 `pyswisseph3` 3.2.1 uses Swiss Ephemeris 3.02.00 and supports Python 3.9+. The official binding documents built-in planetary data for 1200–2400 and Windows/Linux/macOS wheels: https://www.astro.com/swisseph/doc/pyswisseph3.htm and https://pypi.org/project/pyswisseph3/.
 
-Swiss Ephemeris uses dual AGPL / professional licensing. Choose and satisfy the applicable terms before distribution or a public service; this repository does not grant a commercial license or declare that a deployment complies. Review the current terms at https://www.astro.com/swisseph/swisseph3.pdf and https://www.astro.com/swisseph/secont_e_2609.pdf. A commercial Swiss Ephemeris license does not automatically license third-party AGPL libraries.
+Swiss Ephemeris uses dual AGPL / professional licensing. **This project selects the AGPL route.** Original application code is licensed under AGPL-3.0-only; third-party licences are preserved separately. The website offers source through `/source`; the API exposes `/api/v1/source` and an `X-Source-Code` response header. A release build creates an archive of its exact Git commit and serves the verified, unmodified `pyswisseph3` source distribution containing the binding and engine source. Operators must keep these source downloads available for the version users interact with. This is an open-source release, not a private-source deployment or a professional-licence purchase. See [AGPL release instructions](docs/AGPL_RELEASE.md) and the [official Swiss terms](https://www.astro.com/swisseph/swephinfo_e.htm).
 
 PyJHora 5.0 declares AGPL-3.0-or-later and Python >=3.8 (https://github.com/naturalstupid/PyJHora/blob/main/pyproject.toml). It is deliberately not installed in these phases: the small traditional labeling layer is independent, and PyJHora's runtime/dependency compatibility has not yet been verified. Review that separately before selecting it for later dasha/yoga engines.
 

@@ -1,2 +1,4 @@
 # Preserve upstream licence/notice copies verbatim, including their whitespace.
 docs/migration/candidate-notices/** -text -whitespace
+third_party/notices/** -text -whitespace
+LICENSE -text -whitespace

@@ -1,5 +1,33 @@
 # Third-party notices — migration stage 1
 
+## Current AGPL release notices
+
+The application's original code is AGPL-3.0-only; third-party materials retain
+their own terms. Root [LICENSE](LICENSE) and [NOTICE](NOTICE) state the project
+grant and absence of warranty. Original notices are preserved verbatim:
+
+- Swiss binding/engine: [original Swiss notice](third_party/notices/pyswisseph3/LICENSE).
+  The project selects the AGPL route. Exact official unmodified source is
+  identified by [version, size and checksum](third_party/sources.json) and is
+  served alongside the release application source. Vendor/authors are not
+  endorsing this application; their copyright notice is preserved only as required.
+- Locked Python packages: [notice index](third_party/python-notices.json), with
+  31 copied notice files for all 27 installed locked distributions. Source
+  indexes identify the unmodified upstream versions. The committed snapshot is
+  Windows-specific; deployment-native additions must be retained as well.
+- Frontend packages: each production build collects installed package notices,
+  including notices bundled within packages such as Next.js. Download them from
+  the `/source` page. Uninstalled optional platform variants are not represented
+  as shipped components; a lock expression alone is not the native notice bundle.
+- GeoNames: the existing [dataset/source/change notice](backend/app/data/places/LICENSE.txt)
+  and visible place-picker attribution remain. Dataset licence is CC BY 4.0.
+- Time-zone data and other native libraries retain their separate notices.
+  Experimental candidate notices below are not evidence that the candidate is deployed.
+
+Read [AGPL source availability and operator duties](docs/AGPL_RELEASE.md).
+The earlier sections below are preserved as a historical migration record and
+do not replace this release's actual source/notice offer.
+
 **Stage-two update:** exact installed licence/notice copies for the experimental
 Skyfield, jplephem, NumPy, sgp4 and certifi artifacts are retained in
 [candidate-notices](docs/migration/candidate-notices). The candidate's
