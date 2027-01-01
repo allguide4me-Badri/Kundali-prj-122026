@@ -3,13 +3,18 @@ from threading import RLock
 
 import swisseph3 as swe
 
-from app.domain.models import Ayanamsa, NodeMode, RawPosition, Sky
+from app.domain.models import Ayanamsa, EngineMetadata, NodeMode, RawPosition, Sky
 
 _LOCK = RLock()
 
 
 class SwissEphemeris:
     """Serialize settings and calls: safe even with process-global binding state."""
+
+    @property
+    def metadata(self) -> EngineMetadata:
+        return EngineMetadata("Swiss Ephemeris", str(swe.version),
+                              ("https://www.astro.com/swisseph/swephprg.htm",))
 
     @staticmethod
     def _jd(instant: datetime) -> float:

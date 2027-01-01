@@ -33,6 +33,34 @@ class Sky:
     engine_version: str
 
 
-class Ephemeris(Protocol):
+@dataclass(frozen=True)
+class EngineMetadata:
+    name: str
+    version: str
+    sources: tuple[str, ...]
+
+
+class EphemerisProvider(Protocol):
+    """Astronomy boundary; longitudes/speeds are degrees and degrees per day.
+
+    ``calculate`` supplies sidereal positions (including both lunar nodes),
+    latitude, distance, speed, ascendant and ayanamsa. Implementations must
+    reject unsupported requests rather than silently substitute a model.
+    """
+
+    @property
+    def metadata(self) -> EngineMetadata: ...
+
     def calculate(self, instant: datetime, latitude: float, longitude: float,
                   ayanamsa: Ayanamsa, nodes: NodeMode) -> Sky: ...
+
+    def solar_event(self, after: datetime, latitude: float, longitude: float,
+                    setting: bool = False) -> datetime | None: ...
+
+    def luminaries_at(self, instant: datetime, ayanamsa: Ayanamsa) -> tuple[float, float]: ...
+
+    def saturn_at(self, instant: datetime, ayanamsa: Ayanamsa) -> tuple[float, float]: ...
+
+
+# Compatibility for existing callers of the original, narrower protocol.
+Ephemeris = EphemerisProvider

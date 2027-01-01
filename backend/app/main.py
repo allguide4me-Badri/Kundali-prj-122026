@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from fastapi import Depends, FastAPI, Query, Request
 from app.application.places import countries, metadata, search_places
 from fastapi.exceptions import RequestValidationError
@@ -6,14 +8,37 @@ from app.api.schemas import InsightsRequest, PositionRequest
 from app.application.insights import InsightsService
 from app.application.daily import DailyService
 from app.application.positions import PositionService
+from app.domain.models import EphemerisProvider
 from app.infrastructure.swiss import SwissEphemeris
 
 app = FastAPI(title="Grahaved Calculation API", version="0.1.0",
               description="Phases 1–2: verified astronomical adapter and traditional position labels. Interpretation is not scientific prediction.")
 
 
-def get_positions() -> PositionService:
-    return PositionService(SwissEphemeris())
+@lru_cache(maxsize=1)
+def get_engine() -> EphemerisProvider:
+    # Composition root: the validated replacement will be selected here only
+    # after the accuracy, data licensing and resource gates are satisfied.
+    return SwissEphemeris()
+
+
+def get_positions(engine=Depends(get_engine)) -> PositionService:
+    return PositionService(engine)
+
+
+@lru_cache(maxsize=1)
+def _insights_service():
+    return InsightsService(get_engine())
+
+
+def get_insights(engine=Depends(get_engine)) -> InsightsService:
+    if engine is get_engine():
+        return _insights_service()
+    return InsightsService(engine)
+
+
+def get_daily(engine=Depends(get_engine)) -> DailyService:
+    return DailyService(engine)
 
 
 @app.exception_handler(ValueError)
@@ -42,13 +67,13 @@ def positions(request: PositionRequest, service: PositionService = Depends(get_p
 
 
 @app.post("/api/v1/charts/insights")
-def insights(request: InsightsRequest):
-    return InsightsService().execute(request)
+def insights(request: InsightsRequest, service: InsightsService = Depends(get_insights)):
+    return service.execute(request)
 
 
 @app.post("/api/v1/daily")
-def daily(request: PositionRequest):
-    return DailyService().execute(request)
+def daily(request: PositionRequest, service: DailyService = Depends(get_daily)):
+    return service.execute(request)
 
 
 @app.get("/api/v1/places/countries")

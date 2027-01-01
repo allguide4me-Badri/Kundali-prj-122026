@@ -1,13 +1,13 @@
 from app.application.time import resolve_local
 from zoneinfo import ZoneInfo
-from app.domain.models import Ephemeris
+from app.domain.models import EphemerisProvider
 from app.domain.vedic import labels
 from app.domain.vargas import divisional_charts
 from app.domain.dasha import vimshottari
 
 
 class PositionService:
-    def __init__(self, engine: Ephemeris):
+    def __init__(self, engine: EphemerisProvider):
         self.engine = engine
 
     def execute(self, request) -> dict:
@@ -17,7 +17,7 @@ class PositionService:
                 "julian_day_ut": sky.julian_day_ut, "ayanamsa": request.ayanamsa,
                 "ayanamsa_degrees": sky.ayanamsa_degrees, "nodes": request.nodes,
                 "ascendant_longitude": sky.ascendant, "house_system": "whole_sign",
-                "engine": {"name": "Swiss Ephemeris", "version": sky.engine_version},
+                "engine": {"name": self.engine.metadata.name, "version": sky.engine_version},
                 "charts": divisional_charts(sky),
                 "dasha": vimshottari(utc, next(p.longitude for p in sky.positions if p.name == "Moon")),
                 "planets": [{"name": p.name, "longitude": p.longitude,

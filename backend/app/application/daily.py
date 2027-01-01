@@ -4,12 +4,12 @@ from zoneinfo import ZoneInfo
 from app.application.time import resolve_local
 from app.domain.panchang import WEEKDAYS, elements, next_change, rahu_kalam
 from app.domain.vedic import labels
-from app.infrastructure.swiss import SwissEphemeris
+from app.domain.models import EphemerisProvider
 
 
 class DailyService:
-    def __init__(self, engine=None):
-        self.engine = engine or SwissEphemeris()
+    def __init__(self, engine: EphemerisProvider):
+        self.engine = engine
 
     def execute(self, request):
         instant = resolve_local(request.local_datetime, request.timezone, request.fold)
@@ -43,6 +43,6 @@ class DailyService:
                 "weekday": WEEKDAYS[day.weekday()], "panchang": panchang,
                 "planets": [{"name": p.name, "longitude": p.longitude, "daily_speed": p.speed,
                              "motion": "retrograde" if p.speed < 0 else "direct", **labels(p.name, p.longitude, sky.ascendant)} for p in sky.positions],
-                "engine": {"name": "Swiss Ephemeris", "version": sky.engine_version},
+                "engine": {"name": self.engine.metadata.name, "version": sky.engine_version},
                 "sunrise_method": "Hindu disc centre; no refraction; geocentric; sea-level flat horizon",
-                "sources": ["https://www.astro.com/swisseph/swephprg.htm", "https://packolkata.imd.gov.in/panchang/en/explanation", "https://www.drikpanchang.com/tutorials/panchang-utilities/rahu-kalam.html?lang=en"]}
+                "sources": [*self.engine.metadata.sources, "https://packolkata.imd.gov.in/panchang/en/explanation", "https://www.drikpanchang.com/tutorials/panchang-utilities/rahu-kalam.html?lang=en"]}

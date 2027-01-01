@@ -1,12 +1,12 @@
 from calendar import monthrange
 from datetime import datetime, time, timezone
-from functools import lru_cache
+from functools import lru_cache, partial
 
 from app.application.positions import PositionService
 from app.domain.insights import HOUSE_TOPICS, SOURCES, chart_patterns, planet_profiles
 from app.domain.saturn import sade_sati, scan_saturn
 from app.domain.vedic import SIGNS
-from app.infrastructure.swiss import SwissEphemeris
+from app.domain.models import EphemerisProvider
 
 
 def shift_year(instant: datetime, years: int) -> datetime:
@@ -14,10 +14,8 @@ def shift_year(instant: datetime, years: int) -> datetime:
     return instant.replace(year=year, day=min(instant.day, monthrange(year, instant.month)[1]))
 
 
-@lru_cache(maxsize=8)
-def saturn_schedule(ayanamsa, start: datetime, end: datetime) -> tuple:
+def saturn_schedule(engine: EphemerisProvider, ayanamsa, start: datetime, end: datetime) -> tuple:
     # Only public geocentric transit data are cached, never birth details.
-    engine = SwissEphemeris()
     return tuple(scan_saturn(lambda t: engine.saturn_at(t, ayanamsa), start, end))
 
 
@@ -29,8 +27,11 @@ def active_periods(periods: list[dict], instant: datetime) -> list[dict]:
 
 
 class InsightsService:
-    def __init__(self, engine=None):
-        self.positions = PositionService(engine or SwissEphemeris())
+    def __init__(self, engine: EphemerisProvider):
+        self.positions = PositionService(engine)
+        # One bounded, public-transit cache per provider/service. This avoids
+        # cross-provider results and does not require providers to be hashable.
+        self.saturn_schedule = lru_cache(maxsize=8)(partial(saturn_schedule, engine))
 
     def execute(self, request) -> dict:
         birth_request = request.model_copy()
@@ -41,7 +42,7 @@ class InsightsService:
             raise ValueError("The birth moment must be on or before the reference date at 12:00 UTC")
         history_start, outlook_end = shift_year(reference, -5), shift_year(reference, 3)
         scan_start, scan_end = shift_year(reference, -12), shift_year(reference, 40)
-        intervals = list(saturn_schedule(request.ayanamsa, scan_start, scan_end))
+        intervals = list(self.saturn_schedule(request.ayanamsa, scan_start, scan_end))
         by_name = {p["name"]: p for p in natal["planets"]}
         moon_sign = by_name["Moon"]["sign_number"] - 1
         saturn = sade_sati(intervals, moon_sign, reference)
