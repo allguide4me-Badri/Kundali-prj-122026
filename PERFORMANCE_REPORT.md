@@ -1,5 +1,12 @@
 # Performance and hosting — migration stage 1
 
+**Stage-two update:** the attributed full-range candidate kernel is 124,320,832
+bytes (118.56 MiB). Limited workstation probes measured one sunrise at about
+0.108 s and 100 weekly Saturn queries at about 0.646 s. Application cold start,
+RSS/working set, endpoint percentiles, load and Render suitability remain
+unmeasured. See [candidate details](docs/migration/SKYFIELD_PROTOTYPE_REPORT.md).
+The sections below preserve the earlier stage-one record.
+
 **Replacement hosting suitability: NOT MEASURED.** No benchmark-backed Render capacity claim is made.
 
 Observed development test-suite durations: existing backend before edits 18.59 s; backend after edits 28.86 s (two additional tests); frontend 6.45 s. These runs were not isolated performance experiments and do not establish API latency, a regression or an improvement. Process working set/RSS, peak memory, interpreter/application cold start and endpoint p50/p95/p99 were not measured. Replacement before/after figures are unavailable.

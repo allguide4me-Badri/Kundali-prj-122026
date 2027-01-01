@@ -1,5 +1,14 @@
 # Licence compliance — migration stage 1
 
+**Stage-two update:** the MIT/BSD-led Skyfield candidate graph has been evaluated
+locally, with exact installed notices preserved, including NumPy's native/GCC
+runtime exception conditions. An attributed 124,320,832-byte JPL candidate
+excerpt was built locally. These are experimental artifacts, not a cleared
+replacement deployment. Swiss remains active. See the
+[candidate licensing evidence and blockers](docs/migration/SKYFIELD_PROTOTYPE_REPORT.md).
+The sections below retain stage-one findings; statements about no kernel or
+candidate being evaluated describe that earlier stage.
+
 **NOT CLEARED for a private-source zero-cost replacement release.** Swiss Ephemeris remains installed, locked, imported by its adapter and selected at runtime. This stage does not resolve its existing licensing issue. No dependencies, kernel, protected data tables or copied third-party calculation source were added.
 
 ## Reproducible inventory

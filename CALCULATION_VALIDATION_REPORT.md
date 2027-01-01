@@ -1,5 +1,13 @@
 # Calculation validation — migration stage 1
 
+**Stage-two update:** seven independent JPL Horizons coordinate checks and one
+actual kernel-coverage check now pass. A 48-snapshot compatibility comparison
+found up to **0.84253 degrees** of ascendant difference. The runtime switch is
+blocked; replacement accuracy is not certified. Full current local results:
+1,169 backend / 49 frontend passing. See the
+[measured candidate report](docs/migration/SKYFIELD_PROTOTYPE_REPORT.md).
+The sections below retain the earlier stage-one validation record.
+
 **Replacement accuracy: NOT VALIDATED. Runtime switch blocked.**
 
 The existing backend suite passed before editing (1,159 tests) and after editing (1,161 tests). The frontend suite passed (49 tests). Two added tests use an explicitly synthetic provider to verify API injection and bounded cache isolation. They are not numerical reference data. Existing expected results were not edited.

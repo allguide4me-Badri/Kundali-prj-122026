@@ -1,5 +1,13 @@
 # Zero-cost migration — stage 1
 
+**Current update — stage 2:** a locally tested Skyfield/JPL prototype now exists,
+but a measured historical/future ascendant compatibility blocker prevents the
+runtime switch. Full local results: **1,169 backend and 49 frontend tests passed**.
+Swiss remains active; licensing acceptance is still **not met**. See the
+[stage-two evidence and blocker report](docs/migration/SKYFIELD_PROTOTYPE_REPORT.md).
+The remaining sections below preserve the stage-one record, including its
+historical file/test counts; they do not describe completed replacement work.
+
 Status: **INCOMPLETE — accuracy gate unresolved; not a cleared replacement build.**
 
 ## Implemented and validated

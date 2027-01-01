@@ -1,5 +1,14 @@
 # Third-party notices — migration stage 1
 
+**Stage-two update:** exact installed licence/notice copies for the experimental
+Skyfield, jplephem, NumPy, sgp4 and certifi artifacts are retained in
+[candidate-notices](docs/migration/candidate-notices). The candidate's
+[version/notice index](docs/migration/candidate-software.json) and
+[kernel provenance](docs/migration/candidate-kernel.json) accompany them.
+No astronomical binary is committed or published. This is not a complete Linux
+deployment notice bundle or an assertion that Swiss has been removed. The
+sections below retain the earlier stage-one notice record.
+
 **INCOMPLETE RELEASE BUNDLE.** This index does not replace required verbatim licences, copyright notices or dataset conditions. No new third-party software or astronomical dataset is distributed by this stage; existing dependency/data obligations remain.
 
 - Existing Python and npm materials: see the [dependency inventory](docs/migration/dependency-inventory.json) for exact locked versions, declared licences and installed Python licence-file paths. Retain the licences and notices shipped with those distributions. All official version-specific and nested native-component checks are still pending.

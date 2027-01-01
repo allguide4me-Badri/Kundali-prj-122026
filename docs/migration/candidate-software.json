@@ -1,0 +1,70 @@
+[
+  {
+    "name": "skyfield",
+    "version": "1.55",
+    "license": "MIT",
+    "requires_dist": [
+      "certifi >=2017.4.17",
+      "jplephem >=2.13",
+      "numpy",
+      "sgp4 >=2.13"
+    ],
+    "bundled_notice_files": [
+      "docs/migration/candidate-notices/skyfield/LICENSE"
+    ]
+  },
+  {
+    "name": "jplephem",
+    "version": "2.24",
+    "license": "MIT",
+    "requires_dist": [
+      "numpy"
+    ],
+    "bundled_notice_files": [
+      "docs/migration/candidate-notices/jplephem/licenses/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "numpy",
+    "version": "2.4.6",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "requires_dist": null,
+    "bundled_notice_files": [
+      "docs/migration/candidate-notices/numpy/licenses/LICENSE.txt",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/_core/src/highway/LICENSE",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/ma/LICENSE",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/random/LICENSE.md",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/random/src/distributions/LICENSE.md",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/random/src/philox/LICENSE.md",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "docs/migration/candidate-notices/numpy/licenses/numpy/random/src/splitmix64/LICENSE.md"
+    ]
+  },
+  {
+    "name": "sgp4",
+    "version": "2.27",
+    "license": "MIT",
+    "requires_dist": null,
+    "bundled_notice_files": [
+      "docs/migration/candidate-notices/sgp4/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "license": "MPL-2.0",
+    "requires_dist": null,
+    "bundled_notice_files": [
+      "docs/migration/candidate-notices/certifi/licenses/LICENSE"
+    ]
+  }
+]

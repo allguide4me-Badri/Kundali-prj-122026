@@ -1,0 +1,51 @@
+[
+  {
+    "body": "Sun",
+    "utc": "2000-01-01T12:00:00+00:00",
+    "tropical_longitude": 280.3689092,
+    "latitude": 0.0002381,
+    "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272000-01-01+12%3A00%27&STOP_TIME=%272000-01-01+12%3A01%27&STEP_SIZE=%271m%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%2710%27"
+  },
+  {
+    "body": "Moon",
+    "utc": "2000-01-01T12:00:00+00:00",
+    "tropical_longitude": 223.323786,
+    "latitude": 5.1707422,
+    "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272000-01-01+12%3A00%27&STOP_TIME=%272000-01-01+12%3A01%27&STEP_SIZE=%271m%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27301%27"
+  },
+  {
+    "body": "Mars",
+    "utc": "2000-01-01T12:00:00+00:00",
+    "tropical_longitude": 327.9632921,
+    "latitude": -1.0677752,
+    "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272000-01-01+12%3A00%27&STOP_TIME=%272000-01-01+12%3A01%27&STEP_SIZE=%271m%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27499%27"
+  },
+  {
+    "body": "Mercury",
+    "utc": "2000-01-01T12:00:00+00:00",
+    "tropical_longitude": 271.8892699,
+    "latitude": -0.994819,
+    "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272000-01-01+12%3A00%27&STOP_TIME=%272000-01-01+12%3A01%27&STEP_SIZE=%271m%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27199%27"
+  },
+  {
+    "body": "Jupiter",
+    "utc": "2000-01-01T12:00:00+00:00",
+    "tropical_longitude": 25.2530685,
+    "latitude": -1.2621868,
+    "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272000-01-01+12%3A00%27&STOP_TIME=%272000-01-01+12%3A01%27&STEP_SIZE=%271m%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27599%27"
+  },
+  {
+    "body": "Venus",
+    "utc": "2000-01-01T12:00:00+00:00",
+    "tropical_longitude": 241.5657794,
+    "latitude": 2.0663548,
+    "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272000-01-01+12%3A00%27&STOP_TIME=%272000-01-01+12%3A01%27&STEP_SIZE=%271m%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27299%27"
+  },
+  {
+    "body": "Saturn",
+    "utc": "2000-01-01T12:00:00+00:00",
+    "tropical_longitude": 40.3956366,
+    "latitude": -2.4448533,
+    "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272000-01-01+12%3A00%27&STOP_TIME=%272000-01-01+12%3A01%27&STEP_SIZE=%271m%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27699%27"
+  }
+]

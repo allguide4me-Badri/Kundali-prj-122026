@@ -1,5 +1,12 @@
 # Calculation architecture — migration stage 1
 
+**Stage-two update:** `prototypes/skyfield_provider.py` implements experimental
+astronomy operations for evaluation, outside the packaged `backend` tree.
+`scripts/prepare_ephemeris.py` provisions candidate data explicitly. The API
+composition root still selects the legacy adapter because measured time-model/
+ascendant differences block rollout. See the
+[candidate report](docs/migration/SKYFIELD_PROTOTYPE_REPORT.md).
+
 Status: provider boundary implemented; active engine remains Swiss Ephemeris.
 
 ```mermaid
